@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 23 Nov 2026 11:19:25 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 21:49:51 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Stopping GLP-1 Drugs Linked to Higher Heart Risk, but the Study Can't Prove Cause</title>
+      <link>https://theattn.com/news/2611292348.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2611292348.html</guid>
+      <pubDate>Sun, 29 Nov 2026 21:48:00 GMT</pubDate>
+      <description>A large Italian study found people with type 2 diabetes who stopped GLP-1 drugs had about twice the rate of heart attack, stroke or death. Experts note the design cannot show that quitting caused the difference.</description>
+      <category>Science</category><category>Lifestyle</category>
+      
+    </item>
     <item>
       <title>Beyond Rolex and Omega: Seven Swiss Watch Brands Worth Knowing</title>
       <link>https://theattn.com/news/2611231000.html</link>
@@ -267,15 +276,6 @@
       <description>One or two sentences shown on the card and under the headline.</description>
       <category>World</category>
       <enclosure url="https://pakistan.shafaqna.com/wp-content/uploads/2026/10/Makkah-Pact-Nations-860x484.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>The Attn: Lula wins fourth term in Brazil after comeback runoff victory</title>
-      <link>https://theattn.com/news/2610261120.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2610261120.html</guid>
-      <pubDate>Mon, 26 Oct 2026 09:20:00 GMT</pubDate>
-      <description>Brazil's president beat Flavio Bolsonaro by more than four million votes, but a challenge to the result and a hostile Congress lie ahead.</description>
-      <category>World</category>
-      <enclosure url="https://www.aljazeera.com/wp-content/uploads/2026/10/image-1792990911.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
