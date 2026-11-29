@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 21:55:29 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 22:49:03 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Doctors find partly formed fetus inside 10-year-old boy's belly</title>
+      <link>https://theattn.com/news/2611300048.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2611300048.html</guid>
+      <pubDate>Sun, 29 Nov 2026 22:48:00 GMT</pubDate>
+      <description>A 10-year-old boy from Pakistan arrived with a stomach ache. Scans revealed a rare fetus in fetu, a twin that stayed hidden inside him for a decade.</description>
+      <category>Science</category>
+      <enclosure url="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Fetus_in_fetu_Computed_Tomography_scan.jpg/1280px-Fetus_in_fetu_Computed_Tomography_scan.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Stopping GLP-1 Drugs Linked to Higher Heart Risk, but the Study Can't Prove Cause</title>
       <link>https://theattn.com/news/2611292348.html</link>
@@ -267,15 +276,6 @@
       <description>Israel’s opposition candidate Gadi Eisenkot vowed to quickly form a government after neither bloc secured a clear majority, while Prime Minister Benjamin Netanyahu alleged electoral fraud.</description>
       <category>World</category>
       <enclosure url="https://news24cobalt.24.co.za/resources/02aa-21ed10062671-6c67ed627a91-1000/format/inline/afp_20260923_c94b9we_v1_highres_israelpoliticselection.jpeg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Mecca pact officials in Tehran</title>
-      <link>https://theattn.com/news/2610262318.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2610262318.html</guid>
-      <pubDate>Mon, 26 Oct 2026 21:18:00 GMT</pubDate>
-      <description>One or two sentences shown on the card and under the headline.</description>
-      <category>World</category>
-      <enclosure url="https://pakistan.shafaqna.com/wp-content/uploads/2026/10/Makkah-Pact-Nations-860x484.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
