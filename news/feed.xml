@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 10:13:26 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 08:45:59 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Yale Pinpoints ‘Anti-Aging’ Protein—and a Potential Shortcut to Calorie Restriction</title>
+      <link>https://theattn.com/news/2612011045.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612011045.html</guid>
+      <pubDate>Tue, 01 Dec 2026 08:45:00 GMT</pubDate>
+      <description>A new Nature Aging study shows moderate calorie restriction lowers complement protein C3, a driver of chronic inflammation, independently of weight loss. Blocking C3 in mice mimicked some benefits, opening a path to drugs that could slow aging without hunger.</description>
+      <category>Science</category><category>Lifestyle</category>
+      <enclosure url="https://www.sciencedaily.com/images/1200/longevity-anti-aging-beauty-skincare.webp" type="image/webp" length="0"/>
+    </item>
     <item>
       <title>Doctors find partly formed fetus inside 10-year-old boy's belly</title>
       <link>https://theattn.com/news/2611300048.html</link>
@@ -267,15 +276,6 @@
       <description>Early research suggests GLP-1 medications like semaglutide and tirzepatide may slow biological aging, extending health span beyond just weight loss and blood sugar control.</description>
       <category>Science</category>
       <enclosure url="https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/bc/df/bcdf38b1-5940-4466-8703-d20d1d334481/ozempic.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Israel elections: No majority win as Netanyahu, Eisenkot tied at 51 seats</title>
-      <link>https://theattn.com/news/2610281129.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2610281129.html</guid>
-      <pubDate>Wed, 28 Oct 2026 09:29:00 GMT</pubDate>
-      <description>Israel’s opposition candidate Gadi Eisenkot vowed to quickly form a government after neither bloc secured a clear majority, while Prime Minister Benjamin Netanyahu alleged electoral fraud.</description>
-      <category>World</category>
-      <enclosure url="https://news24cobalt.24.co.za/resources/02aa-21ed10062671-6c67ed627a91-1000/format/inline/afp_20260923_c94b9we_v1_highres_israelpoliticselection.jpeg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
