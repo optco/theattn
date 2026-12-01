@@ -1,7 +1,6 @@
 (function() {
   // Define the exact URLs of the two external JS files
   const scriptsToLoad = [
-    'https://itesteye.com/menu.js',
     'https://itesteye.com/footer.js'
   ];
 
