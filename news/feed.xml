@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 23:29:04 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 21:31:54 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>UK Closes the Door on 10-Year ILR ‘Long Residence’ Route</title>
+      <link>https://theattn.com/news/2612022330.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612022330.html</guid>
+      <pubDate>Wed, 02 Dec 2026 21:30:00 GMT</pubDate>
+      <description>The Home Office has confirmed it will abolish the 10-year Long Residence route to Indefinite Leave to Remain. Time on Student and Graduate visas will no longer count towards settlement—but the route remains open for now, with no closure date or transitional protection published.</description>
+      <category>World</category><category>Lifestyle</category>
+      <enclosure url="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>What Do Religious Texts Say About Borders and Migrants?</title>
       <link>https://theattn.com/news/2612020117.html</link>
@@ -267,15 +276,6 @@
       <description>Retatrutide is an investigational weekly injection from Eli Lilly that targets three hormone receptors. It is not yet approved anywhere, and Lilly plans to apply to the FDA in early 2027.</description>
       <category>Science</category>
       <enclosure url="https://static.scientificamerican.com/dam/asset/d3e7eea9-b92e-4424-ab2f-f7400d1d4c44/Lilly.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Frog Gut Bacteria Eliminates Colorectal Tumors in Mice With 100% Success Rate</title>
-      <link>https://theattn.com/news/2610281555.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2610281555.html</guid>
-      <pubDate>Wed, 28 Oct 2026 13:55:00 GMT</pubDate>
-      <description>Researchers at JAIST successfully eliminated colorectal tumors in mice using a single injection of Ewingella americana, a bacterium isolated from Japanese tree frogs.</description>
-      <category>Science</category>
-      <enclosure url="https://lifespan.io/wp-content/uploads/2025/12/Japanese-tree-frog.jpg.webp" type="image/webp" length="0"/>
     </item>
   </channel>
 </rss>
