@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 10:07:44 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 12:54:34 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Anthropic’s AI Found a Theoretical Way to Break Post-Quantum Encryption. Here’s Why You Shouldn’t Panic.</title>
+      <link>https://theattn.com/news/2612041453.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612041453.html</guid>
+      <pubDate>Fri, 04 Dec 2026 12:53:00 GMT</pubDate>
+      <description>Anthropic says its Claude AI discovered a theoretical shortcut against lattice-based cryptography, the math behind the internet’s next-generation encryption. The catch: it would need a quantum computer far beyond anything that exists, and it does not threaten anything in use today. Here is what was found, what could go wrong, and why experts are calm.</description>
+      <category>Technology</category><category>Science</category>
+      <enclosure url="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>The Real Cost of a Second Passport in 2026 and What It Actually Buys You</title>
       <link>https://theattn.com/news/2612041200.html</link>
@@ -267,15 +276,6 @@
       <description>Shares in Google's parent fell nearly 13%, wiping out about $500 billion in value, after a third-quarter miss on earnings, weaker search growth and a $9.07 billion cash outflow.</description>
       <category>Technology</category>
       <enclosure url="https://finbold.com/cdn-cgi/image/format=auto,quality=85/https://assets.finbold.com/uploads/2026/10/Banking-giant-cuts-Google-stock-price-target-by-12-1024x640.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Scripps study explores biweekly GLP-1 dosing for weight loss maintenance</title>
-      <link>https://theattn.com/news/2610292233.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2610292233.html</guid>
-      <pubDate>Thu, 29 Oct 2026 20:33:00 GMT</pubDate>
-      <description>Early data from Scripps Clinic suggests some patients may keep their weight off after stretching GLP-1 injections from weekly to every two weeks, but experts warn the study is small and uncontrolled.</description>
-      <category>Science</category>
-      <enclosure url="https://www.scripps.org/sparkle-assets/variants/hi_res_blue-glp-1-devices-1ff427ca8a4e83d81cbbb8264c477ee3_phone_x++-600x600.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>

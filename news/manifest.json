@@ -1,5 +1,18 @@
 [
   {
+    "id": "2612041453",
+    "url": "/news/2612041453.html",
+    "title": "Anthropic’s AI Found a Theoretical Way to Break Post-Quantum Encryption. Here’s Why You Shouldn’t Panic.",
+    "summary": "Anthropic says its Claude AI discovered a theoretical shortcut against lattice-based cryptography, the math behind the internet’s next-generation encryption. The catch: it would need a quantum computer far beyond anything that exists, and it does not threaten anything in use today. Here is what was found, what could go wrong, and why experts are calm.",
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&q=80&auto=format&fit=crop",
+    "topics": [
+      "Technology",
+      "Science"
+    ],
+    "breaking": false,
+    "date": "2026-12-04T14:53:00+02:00"
+  },
+  {
     "id": "2612041200",
     "url": "/news/2612041200.html",
     "title": "The Real Cost of a Second Passport in 2026 and What It Actually Buys You",
