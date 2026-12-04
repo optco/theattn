@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&q=80&auto=format&fit=crop">
+  <link rel="alternate" type="application/rss+xml" title="TheAttn" href="/news/feed.xml">
+  <meta charset="utf-8">
+  <title>Anthropic’s AI Found a Theoretical Way to Break Post-Quantum Encryption. Here’s Why You Shouldn’t Panic.</title>
+  <meta name="description" content="Anthropic says its Claude AI discovered a theoretical shortcut against lattice-based cryptography, the math behind the internet’s next-generation encryption. The catch: it would need a quantum computer far beyond anything that exists, and it does not threaten anything in use today. Here is what was found, what could go wrong, and why experts are calm.">
+  <meta property="og:title" content="Anthropic’s AI Found a Theoretical Way to Break Post-Quantum Encryption. Here’s Why You Shouldn’t Panic.">
+  <meta property="og:description" content="Anthropic says its Claude AI discovered a theoretical shortcut against lattice-based cryptography, the math behind the internet’s next-generation encryption. The catch: it would need a quantum computer far beyond anything that exists, and it does not threaten anything in use today. Here is what was found, what could go wrong, and why experts are calm.">
+  <meta name="topic" content="Technology, Science">
+  <meta name="breaking" content="false">
+  <link rel="canonical" href="https://theattn.com/news/202612041200.html">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+  <article class="story">
+    <p class="tag">Technology</p>
+    <h1>Anthropic’s AI Found a Theoretical Way to Break Post-Quantum Encryption. Here’s Why You Shouldn’t Panic.</h1>
+    <p class="dek">Anthropic says its Claude AI discovered a theoretical shortcut against lattice-based cryptography, the math behind the internet’s next-generation encryption. The catch: it would need a quantum computer far beyond anything that exists, and it does not threaten anything in use today.</p>
+    <p class="byline"><time datetime="2026-12-04T12:00">December 4, 2026, 12:00 PM SAST</time> &middot; Source: Anthropic, Cryptography Incident Review Group, Cloudflare, NSA</p>
+
+    <figure>
+      <img data-og src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&q=80&auto=format&fit=crop" alt="A glowing padlock symbol representing digital encryption and cybersecurity." onerror="this.closest('figure').hidden=true">
+      <figcaption data-credit>Photo credit: Web</figcaption>
+    </figure>
+
+    <div class="story-body">
+      <p>On 30 November 2026, Anthropic published four research papers on lattice cryptography, a branch of encryption designed to survive attacks from future quantum computers. The company says the results were found by an unreleased internal Claude model, and it shared them with outside cryptographers and the US government before going public.</p>
+
+      <p>The headline finding is a quantum algorithm that, in theory, solves some of the mathematical problems behind two of the world’s most important post-quantum standards: ML-KEM, used to establish secure connections, and ML-DSA, used for digital signatures. Both were finalised by the US National Institute of Standards and Technology in 2024 and are considered the gold standard for quantum-resistant security.</p>
+
+      <p>But the word “theoretical” is doing a lot of work here. For the key sizes used in the real world, the algorithm is dramatically slower than existing attacks. It would also require a large-scale quantum computer that does not exist, and may not exist for decades.</p>
+
+      <h2>What Anthropic actually found</h2>
+      <ul>
+        <li><strong>A faster attack, but only on paper.</strong> The algorithm speeds up attacks on “structured” lattices, the specific type used in ML-KEM and ML-DSA, as key sizes get very large. For real-world key sizes, it is far slower than methods researchers already knew about.</li>
+        <li><strong>It needs a quantum computer.</strong> The attack is a quantum algorithm. It cannot run on classical computers at all, and today’s quantum computers are nowhere near powerful enough.</li>
+        <li><strong>The cost is “galactic.”</strong> The Cryptography Incident Review Group, an independent panel of 21 cryptographers, estimates the attack would need well over 2^1000 quantum operations against ML-KEM and ML-DSA. Cloudflare put the cost against ML-DSA at more than 2^1000 operations. For comparison, the observable universe has roughly 2^266 atoms.</li>
+        <li><strong>The other three papers are good news.</strong> They strengthen the mathematical foundations of unstructured lattices, an alternative approach that may offer fewer avenues for attack.</li>
+      </ul>
+
+      <h2>Why the internet is still safe (for now)</h2>
+      <p>The short answer: nothing in use today is affected. Anthropic said plainly that “the results do not have practical, real-world consequences for today’s security systems,” and that it still considers ML-KEM and ML-DSA two of the strongest public-key algorithms available.</p>
+
+      <ul>
+        <li><strong>No deployed system is at risk.</strong> Every independent reviewer, including CIRG, Cloudflare, IBM researchers and the Singapore Cyber Security Agency, reached the same conclusion: the attack is not practical against any standardised parameter set.</li>
+        <li><strong>The real threat is still old encryption.</strong> RSA and elliptic-curve cryptography remain the systems most exposed to future quantum computers, and they are already vulnerable to “harvest now, decrypt later” attacks, where encrypted data is collected today to be cracked later.</li>
+        <li><strong>The standards still hold.</strong> ML-KEM and ML-DSA are not broken. Organisations should keep migrating to them, not pause.</li>
+      </ul>
+
+      <h2>What is the worst that could happen?</h2>
+      <p>The worst-case scenario is not a sudden break. It is a slow erosion of confidence in the specific type of math that most post-quantum standards rely on.</p>
+
+      <ul>
+        <li><strong>A future quantum computer meets a refined attack.</strong> If researchers eventually shrink the computational cost, and a powerful enough quantum computer arrives, ML-KEM and ML-DSA could be weakened or broken. That would affect everything from secure websites to software updates to digital signatures.</li>
+        <li><strong>A “monoculture” problem.</strong> Both ML-KEM and ML-DSA rest on the same family of structured-lattice assumptions. If that family turns out to have a deeper flaw, two of the world’s main post-quantum defences could fail together.</li>
+        <li><strong>Long-lived data is exposed.</strong> Data that must stay secret for decades, such as government secrets, health records or financial data, could be harvested now and decrypted later if the math eventually falls.</li>
+        <li><strong>Panic and wasted money.</strong> The RSA rumours that preceded the announcement caused some organisations to consider emergency changes to infrastructure. Bad information can be costly even when the underlying threat is not real.</li>
+      </ul>
+
+      <h2>Why it is not worrisome right now</h2>
+      <ul>
+        <li><strong>No practical attack exists.</strong> The algorithm is slower than existing methods for every key size in use. It is not a break.</li>
+        <li><strong>No quantum computer can run it.</strong> Even the best quantum computers today are far from the scale the attack would need, and the gap is measured in orders of magnitude, not years.</li>
+        <li><strong>The review was independent and unanimous.</strong> CIRG, Cloudflare, IBM, the Singapore CSA and the US government all said the same thing: no immediate threat.</li>
+        <li><strong>Anthropic itself is not alarmed.</strong> The company says the result lowers its long-term confidence in structured lattices, but it still recommends continuing the transition to post-quantum cryptography. It calls the finding a “limited signal,” not a warning siren.</li>
+      </ul>
+
+      <h2>What happens next</h2>
+      <ul>
+        <li><strong>Keep migrating to post-quantum cryptography.</strong> The real risk remains RSA and elliptic-curve systems, which are vulnerable to quantum attacks that require far less power than this new algorithm.</li>
+        <li><strong>Build “crypto-agility.”</strong> Systems should be designed so that a single algorithm can be swapped out quickly if a weakness emerges. This is the main lesson from the research.</li>
+        <li><strong>Diversify.</strong> CIRG recommends using algorithms based on different mathematical foundations, such as hash-based signatures like SLH-DSA or code-based encryption like HQC, so that one family of math does not become a single point of failure.</li>
+        <li><strong>Watch for more AI-driven cryptanalysis.</strong> This is the second publicly reported AI-generated result against lattice cryptography since July 2026. More are likely to follow, and organisations should have processes to evaluate them quickly.</li>
+      </ul>
+
+      <h2>References</h2>
+      <ul>
+        <li>Anthropic, “Galactic quasi-polynomial quantum algorithms for integral and module lattices,” and three companion papers, 30 November 2026.</li>
+        <li>Cryptography Incident Review Group, initial assessment of Anthropic’s lattice papers, 30 November 2026.</li>
+        <li>Cloudflare, statement on post-quantum security, 30 November 2026.</li>
+        <li>US National Security Agency, advisory on accelerating post-quantum cryptography migration, 2 December 2026.</li>
+        <li>Singapore Cyber Security Agency, advisory on recent post-quantum cryptography research, 4 December 2026.</li>
+        <li>PQShield, “Did Anthropic break PQC? No, far from it, and here is why,” 1 December 2026.</li>
+        <li>Cloud Security Alliance, “Structured-Lattice Monoculture: AI-Found Quantum Attacks and PQC Migration,” 1 December 2026.</li>
+      </ul>
+    </div>
+  </article>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>
