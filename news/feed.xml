@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 21:41:53 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 10:01:28 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The Real Cost of a Second Passport in 2026—and What It Actually Buys You</title>
+      <link>https://theattn.com/news/2612041200.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612041200.html</guid>
+      <pubDate>Fri, 04 Dec 2026 10:00:00 GMT</pubDate>
+      <description>Golden passports are not what they were. Malta's EU citizenship route is dead, Caribbean programs face a 2028 Schengen deadline, and the cheapest passports come with the weakest travel access. Here is what $90,000 to $800,000 actually buys in 2026.</description>
+      <category>World</category><category>Lifestyle</category>
+      <enclosure url="https://images.unsplash.com/photo-1544717305-2782549b5136?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>UK to Scrap 10-Year Route to Permanent Residency</title>
       <link>https://theattn.com/news/2612022330.html</link>
@@ -267,15 +276,6 @@
       <description>Early data from Scripps Clinic suggests some patients may keep their weight off after stretching GLP-1 injections from weekly to every two weeks, but experts warn the study is small and uncontrolled.</description>
       <category>Science</category>
       <enclosure url="https://www.scripps.org/sparkle-assets/variants/hi_res_blue-glp-1-devices-1ff427ca8a4e83d81cbbb8264c477ee3_phone_x++-600x600.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Retatrutide explained: approval status, how it works, trial results and side effects</title>
-      <link>https://theattn.com/news/2610292130.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2610292130.html</guid>
-      <pubDate>Thu, 29 Oct 2026 19:30:00 GMT</pubDate>
-      <description>Retatrutide is an investigational weekly injection from Eli Lilly that targets three hormone receptors. It is not yet approved anywhere, and Lilly plans to apply to the FDA in early 2027.</description>
-      <category>Science</category>
-      <enclosure url="https://static.scientificamerican.com/dam/asset/d3e7eea9-b92e-4424-ab2f-f7400d1d4c44/Lilly.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
