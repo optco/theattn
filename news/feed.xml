@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 12:54:34 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 08:28:51 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>A German Gel Helped 99 of 100 Knees Avoid Failure at Five Years—But It Is Not a Replacement for Surgery</title>
+      <link>https://theattn.com/news/2612051028.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612051028.html</guid>
+      <pubDate>Sat, 05 Dec 2026 08:28:00 GMT</pubDate>
+      <description>A hydrogel made from a patient's own cartilage cells showed a 1% treatment failure rate at five years in a 100-patient Phase 3 trial. Nearly 93% reported meaningful improvement. But the study had no control group, and the treatment is a surgical procedure for specific defects—not a shot that replaces a knee replacement.</description>
+      <category>Science</category><category>Health</category>
+      <enclosure url="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Anthropic’s AI Found a Theoretical Way to Break Post-Quantum Encryption. Here’s Why You Shouldn’t Panic.</title>
       <link>https://theattn.com/news/2612041453.html</link>
@@ -267,15 +276,6 @@
       <description>Columbia biomedical engineers have unveiled the Stentinel, an implantable device that catches and destroys circulating tumor cells in the bloodstream before they can seed secondary tumors.</description>
       <category>Science</category><category>Technology</category>
       <enclosure url="https://media.springernature.com/m685/springer-static/image/art%3A10.1186%2Fs13045-023-01463-z/MediaObjects/13045_2023_1463_Figa_HTML.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Alphabet suffers worst day ever as AI spending turns cash flow negative</title>
-      <link>https://theattn.com/news/2610292336.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2610292336.html</guid>
-      <pubDate>Thu, 29 Oct 2026 21:36:00 GMT</pubDate>
-      <description>Shares in Google's parent fell nearly 13%, wiping out about $500 billion in value, after a third-quarter miss on earnings, weaker search growth and a $9.07 billion cash outflow.</description>
-      <category>Technology</category>
-      <enclosure url="https://finbold.com/cdn-cgi/image/format=auto,quality=85/https://assets.finbold.com/uploads/2026/10/Banking-giant-cuts-Google-stock-price-target-by-12-1024x640.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
