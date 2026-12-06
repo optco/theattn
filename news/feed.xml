@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 13:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 15:15:00 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Probe: Indian X Accounts Pushed Balochistan Hostage Footage Before Mine Operator Spoke</title>
+      <link>https://theattn.com/news/2612061714.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612061714.html</guid>
+      <pubDate>Sun, 06 Dec 2026 15:14:00 GMT</pubDate>
+      <description>An open-source investigation found that 19 of 36 accounts sharing raw hostage footage from the Balochistan Liberation Front were based in India. The posts began nearly three hours before Barrick issued its first statement. Pakistan's defence minister says India targeted Reko Diq to scare off foreign investors. India denies involvement.</description>
+      <category>World</category>
+      <enclosure url="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Pakistan Rescues Over 1,200 Workers From Balochistan Mine Attack</title>
       <link>https://theattn.com/news/2612061515.html</link>
@@ -267,15 +276,6 @@
       <description>Lab research from Goethe University Frankfurt found that loperamide, the active ingredient in Imodium, pushes glioblastoma cells into self-destruction. Experts stress it is not a cure.</description>
       <category>Science</category>
       <enclosure url="https://www.chemist-4-u.com/media/catalog/product/cache/f82c79c06fdfbb9bff4567c21265baf6/5/0/5027097030012_imodium__classic_2mg_capsules_12_capsules_t9.png" type="image/png" length="0"/>
-    </item>
-    <item>
-      <title>Australian Actor Richard Norton’s Death Triggered by Unapproved Peptide Injections, Coroner Rules</title>
-      <link>https://theattn.com/news/2610301729.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2610301729.html</guid>
-      <pubDate>Fri, 30 Oct 2026 15:29:00 GMT</pubDate>
-      <description>A Victorian coroner has ruled that actor and stuntman Richard Norton died from anaphylaxis and cardiac arrest after self-administering unapproved peptides.</description>
-      <category>Science</category>
-      <enclosure url="https://fareastfilms.com/wp-content/uploads/2025/03/news310325-1.jpg.webp" type="image/webp" length="0"/>
     </item>
   </channel>
 </rss>
