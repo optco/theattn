@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 15:15:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 19:29:23 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Where Optometrists Really Earn the Most—It’s Not Where You Think</title>
+      <link>https://theattn.com/news/2612062128.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612062128.html</guid>
+      <pubDate>Sun, 06 Dec 2026 19:28:00 GMT</pubDate>
+      <description>Switzerland and the US pay optometrists the highest salaries on paper. But once taxes and living costs are counted, the US takes the top spot, the UAE jumps to third, and Singapore drops to last. Senior optometrists in South Africa climb into the global top four.</description>
+      <category>World</category><category>Lifestyle</category>
+      <enclosure url="https://images.unsplash.com/photo-1583324113626-70df0f4deaab?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Probe: Indian X Accounts Pushed Balochistan Hostage Footage Before Mine Operator Spoke</title>
       <link>https://theattn.com/news/2612061714.html</link>
@@ -267,15 +276,6 @@
       <description>From the dolos breakwater blocks on Lake Erie to the first heart transplant, South African inventions of the mid-20th century quietly shaped engineering, medicine, mining and everyday life worldwide.</description>
       <category>Science</category><category>Technology</category><category>History</category>
       <enclosure url="https://theattn.com/news/img/2611012208.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Common Anti-Diarrhea Drug Loperamide Can Trigger Self-Destruction in Brain Cancer Cells</title>
-      <link>https://theattn.com/news/2610311420.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2610311420.html</guid>
-      <pubDate>Sat, 31 Oct 2026 12:20:00 GMT</pubDate>
-      <description>Lab research from Goethe University Frankfurt found that loperamide, the active ingredient in Imodium, pushes glioblastoma cells into self-destruction. Experts stress it is not a cure.</description>
-      <category>Science</category>
-      <enclosure url="https://www.chemist-4-u.com/media/catalog/product/cache/f82c79c06fdfbb9bff4567c21265baf6/5/0/5027097030012_imodium__classic_2mg_capsules_12_capsules_t9.png" type="image/png" length="0"/>
     </item>
   </channel>
 </rss>
