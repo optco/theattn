@@ -1,123 +1,145 @@
-theattn 📰
+# TheAttn
 
-News That Matters – A lightweight, static news portal built for speed and clarity.
+[![Website](https://img.shields.io/badge/Website-theattn.com-blue)](https://theattn.com)
+[![GitHub Pages](https://img.shields.io/badge/Hosted-GitHub%20Pages-blue)](https://optco.github.io/theattn/)
+[![News](https://img.shields.io/badge/Content-News%20Portal-red)](https://theattn.com)
 
-https://img.shields.io/badge/Website-theattn.com-blue
-https://img.shields.io/badge/License-MIT-green
+**TheAttn** is a lightweight, responsive news portal covering world affairs, science, technology, travel, history, entertainment, sports, automobiles, and lifestyle.
 
-📖 Overview
+## Live Site
 
-theattn is a static website generator and content hub for theattn.com. The project focuses on delivering curated news articles and topic‑specific pages (e.g., Halal food, finance, and special reports) with minimal overhead. It leverages plain HTML, CSS, and JavaScript, making it easy to host on any static hosting provider, with first‑class support for Cloudflare Pages/Workers.
+- Website: https://theattn.com
+- GitHub Pages: https://optco.github.io/theattn/
+- RSS feed: https://theattn.com/news/feed.xml
 
-✨ Features
+## Features
 
-· Static Site Architecture – No server‑side runtime required; deploy anywhere.
-· Topic‑Based Pages – Dedicated sections for niche content (e.g., halal.html, chromia.html, faisal.html).
-· Automated Build Pipeline – Uses build-manifest.mjs to generate a manifest of pages for quick navigation.
-· Cloudflare‑Ready – Includes wrangler.jsonc for seamless deployment on Cloudflare Workers.
-· Responsive Design – Styled with modern CSS (home.css, style.css) for desktop and mobile.
-· Ad‑Supported – Integrated ads.txt for Google AdSense monetization.
-· Extensible – Modular folder structure (agent/, news/, src/) allows easy addition of new content or automation scripts.
+- Responsive news homepage and topic pages
+- Timestamp-based static story URLs
+- Breaking-news and topic filtering
+- Automatically generated news manifest
+- RSS feed
+- Social sharing controls
+- Related-story recommendations
+- Page and story visit counters
+- Google AdSense and Particle News integrations
+- No framework or build dependency required
 
-🛠️ Tech Stack
+## Technology
 
-Layer Technology
-Frontend HTML5, CSS3, vanilla JavaScript
-Build Node.js (build-manifest.mjs)
-Hosting Cloudflare Pages / Workers
-Monetization Google AdSense (ads.txt)
-Version Control Git & GitHub
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Node.js build script
+- GitHub Pages
+- Cloudflare Workers configuration
+- Google Fonts and Font Awesome
 
-🚀 Getting Started
+## Project Structure
 
-Prerequisites
-
-· A modern web browser
-· Node.js (v18 or later) – only required for the build script
-· (Optional) Wrangler CLI – for Cloudflare deployment
-
-Local Development
-
-1. Clone the repository
-   ```bash
-   git clone https://github.com/optco/theattn.git
-   cd theattn
-   ```
-2. Serve the site locally
-   Since the project is fully static, you can use any simple HTTP server:
-   ```bash
-   # Using Python
-   python3 -m http.server 8080
-   # or using Node.js (http-server)
-   npx http-server
-   ```
-   Then open http://localhost:8080 in your browser.
-3. (Optional) Rebuild the manifest
-   If you modify the page structure, regenerate the navigation manifest:
-   ```bash
-   node build-manifest.mjs
-   ```
-
-Deployment
-
-Cloudflare Pages (Recommended)
-
-1. Push your changes to the main branch.
-2. In the Cloudflare dashboard, create a new Pages project and connect the repository.
-3. Set the Build command to node build-manifest.mjs (or leave blank if not needed).
-4. Set the Build output directory to / (root).
-5. Deploy – Cloudflare will handle the rest.
-
-Other Static Hosts
-
-Upload the entire repository (excluding .git and node_modules) to any static host (Netlify, Vercel, GitHub Pages, etc.). No server configuration is required.
-
-📂 Project Structure
-
-```
+```text
 theattn/
-├── .github/workflows/       # CI/CD workflows (GitHub Actions)
-├── agent/                   # Automation or bot-related files
-├── assets/                  # Images, fonts, static assets
-├── build/                   # Build artifacts or intermediate files
-├── fav/                     # Favicon assets
-├── halal/                   # Halal-related content
-├── news/                    # News feed / manifest
-├── src/                     # Source CSS/JS (legacy)
-├── theattn/                 # Core site files
-├── build-manifest.mjs       # Generates navigation manifest
-├── CNAME                    # Custom domain configuration
-├── index.html               # Homepage
-├── halal.html               # Halal food section
-├── chromia.html             # Special report page
-├── faisal.html              # Contributor or feature page
-├── invoice.html             # Invoice template (possibly for ads)
-├── ads.txt                  # AdSense verification
-├── wrangler.jsonc           # Cloudflare Workers config
-└── README.md                # This file
+├── assets/
+│   ├── logo.png
+│   ├── site.css
+│   └── site.js
+├── news/
+│   ├── img/
+│   ├── feed.xml
+│   ├── manifest.json
+│   └── YYMMDDHHMM.html
+├── fav/
+├── build/
+├── index.html
+├── topic.html
+├── build-manifest.mjs
+├── wrangler.jsonc
+├── CNAME
+├── ads.txt
+└── README.md
 ```
 
-🤝 Contributing
+## Local Development
 
-Contributions are welcome! If you have a suggestion for a new topic page or an improvement to the build process:
+Clone the repository:
+
+```bash
+git clone https://github.com/optco/theattn.git
+cd theattn
+```
+
+Serve it through any static HTTP server:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open `http://localhost:8080` in your browser.
+
+## Adding a Story
+
+Create a file in `news/` using this naming format:
+
+```text
+YYMMDDHHMM.html
+```
+
+For example:
+
+```text
+2612061714.html
+```
+
+The identifier represents:
+
+```text
+Year Month Day Hour Minute
+```
+
+Each story should include the expected title and metadata:
+
+```html
+<title>Story title</title>
+
+<meta name="description" content="Story summary">
+
+<meta property="og:image" content="https://example.com/image.jpg">
+
+<meta name="topic" content="World, Technology">
+
+<meta name="breaking" content="false">
+```
+
+Then rebuild the manifest:
+
+```bash
+node build-manifest.mjs
+```
+
+This creates `news/manifest.json` from all files matching `^\d{10}\.html$`.
+
+## Deployment
+
+### GitHub Pages
+
+The repository includes a `CNAME` file and is configured for the `theattn.com` custom domain. Push updates to the repository's default branch to publish through GitHub Pages.
+
+### Cloudflare
+
+`wrangler.jsonc` defines the static assets directory and Cloudflare Worker configuration:
+
+```bash
+npx wrangler deploy
+```
+
+## Contributing
 
 1. Fork the repository.
-2. Create a feature branch (git checkout -b feature/amazing-idea).
-3. Commit your changes (git commit -m 'Add amazing idea').
-4. Push to the branch (git push origin feature/amazing-idea).
-5. Open a Pull Request.
+2. Create a feature branch.
+3. Add or update static content.
+4. Rebuild `news/manifest.json` when publishing stories.
+5. Open a pull request.
 
-Please ensure your code follows the existing style and that the site remains fully static.
+## License
 
-📄 License
-
-This project is licensed under the MIT License – see the LICENSE file for details. (If no license file exists, consider adding one.)
-
-📬 Contact
-
-· Website: https://theattn.com
-· Repository: https://github.com/optco/theattn
-
----
-
-theattn – News That Matters.
+No license file is currently included in this repository.
