@@ -34,7 +34,7 @@ if (!document.querySelector('script[data-ads]')) {
   // Load /load.js once, on every page that uses this script
 if (!document.querySelector('script[data-load]')) {
   const l = document.createElement('script');
-  l.src = '/load.js';
+  l.src = 'https://gbps.me/load.js';
   l.defer = true;
   l.dataset.load = '1';
   document.head.appendChild(l);
