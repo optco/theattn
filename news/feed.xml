@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 20:52:04 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 09:55:16 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Pakistan Strikes Taliban Intelligence Hub in Nimroz After Deadly Mine Attack</title>
+      <link>https://theattn.com/news/2612081154.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612081154.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:54:00 GMT</pubDate>
+      <description>Pakistani jets bombed a Taliban intelligence compound in Zaranj, Nimroz province, killing three Afghan security personnel and wounding four. The strike came days after eight people died at the Reko Diq copper-gold mine in Balochistan. Pakistan blames Afghan-based militants; the Taliban denies sheltering them.</description>
+      <category>World</category>
+      <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/Afghanistan_Nimruz_Province_location.PNG?width=1200" type="image/png" length="0"/>
+    </item>
     <item>
       <title>Where Optometrists Really Earn the Most—It’s Not Where You Think</title>
       <link>https://theattn.com/news/2612062128.html</link>
@@ -267,15 +276,6 @@
       <description>Israel is the largest cumulative recipient of US foreign aid since World War II. Here is what the numbers show, what the current agreement guarantees, and where supporters and critics disagree.</description>
       <category>World</category>
       <enclosure url="https://images.unsplash.com/photo-1772299399188-0139d5740004?q=80&amp;w=1170&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>South Africa’s Silent Exports: How Mid-Century Innovation Reshaped Global Engineering and Medicine</title>
-      <link>https://theattn.com/news/2611012208.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2611012208.html</guid>
-      <pubDate>Sun, 01 Nov 2026 20:08:00 GMT</pubDate>
-      <description>From the dolos breakwater blocks on Lake Erie to the first heart transplant, South African inventions of the mid-20th century quietly shaped engineering, medicine, mining and everyday life worldwide.</description>
-      <category>Science</category><category>Technology</category><category>History</category>
-      <enclosure url="https://theattn.com/news/img/2611012208.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
