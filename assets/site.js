@@ -49,7 +49,7 @@ if (!document.querySelector('script[data-load]')) {
     document.head.appendChild(rss);
   }
   // Nav + home sections, in this order. Add or remove topics here.
-  const TOPICS = ['Breaking','World','Science','Technology','Space','Travel','History','Entertainment','Sports','Automobile','Lifestyle'];
+  const TOPICS = ['Breaking','Popular','World','Science','Technology','Space','Travel','History','Entertainment','Sports','Automobile','Lifestyle'];
   const params = new URLSearchParams(location.search);
   const activeTopic = (params.get('t') || '').toLowerCase();
 
@@ -269,6 +269,27 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     <div class="text">${meta(s)}<h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p></div></a></article>`;
   const match = (s, t) => t === 'breaking' ? s.breaking : topicsOf(s).some(x => x.toLowerCase() === t);
 
+  // Ranks recent stories by views. Checks only the newest `pool` stories (and optionally the last `days` days).
+  // Results are cached for 10 minutes per browser session.
+  const mostViewed = async (all, limit = 8, pool = 40, days = 0) => {
+    let cands = all.slice(0, pool);
+    if (days) cands = cands.filter(s => Date.now() - new Date(s.date) < days * 864e5);
+    const ck = `top:${limit}:${pool}:${days}`;
+    try {
+      const c = JSON.parse(sessionStorage.getItem(ck) || 'null');
+      if (c && Date.now() - c.t < 6e5) return c.ids.map(id => all.find(s => s.id === id)).filter(Boolean);
+    } catch {}
+    const withViews = await Promise.all(cands.map(async s => {
+      try {
+        const r = await fetch(`https://views.theattn.com/?id=${s.id}`);
+        return { s, v: (await r.json()).views || 0 };
+      } catch { return { s, v: 0 }; }
+    }));
+    const top = withViews.sort((a, b) => b.v - a.v).slice(0, limit).map(x => x.s);
+    try { sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), ids: top.map(s => s.id) })); } catch {}
+    return top;
+  };
+
   (async () => {
     let all;
     try {
@@ -281,7 +302,9 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
 
     /* Topic page */
     if (activeTopic) {
-      const list = all.filter(s => match(s, activeTopic));
+      const list = activeTopic === 'popular'
+        ? await mostViewed(all, 24, 60)
+        : all.filter(s => match(s, activeTopic));
       const name = activeTopic.charAt(0).toUpperCase() + activeTopic.slice(1);
       document.title = `${name} | TheAttn`;
       if (!list.length) {
@@ -311,7 +334,10 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     html += `<section class="top-grid">${lead(first)}<div class="side">${rest.slice(0, 4).map(item).join('')}</div></section>`;
     const latest = rest.slice(4, 12);
     if (latest.length) html += `<section class="block"><h2 class="block-title">Latest</h2><div class="grid">${latest.map(card).join('')}</div></section>`;
-    TOPICS.filter(t => t !== 'Breaking').forEach(t => {
+    // Most viewed: empty and hidden until view counts arrive
+    html += `<section class="block" id="popular-block" hidden><h2 class="block-title"><a href="/topic.html?t=popular">Most viewed</a>
+      <a class="more" href="/topic.html?t=popular">More Popular</a></h2><div class="grid"></div></section>`;
+    TOPICS.filter(t => t !== 'Breaking' && t !== 'Popular').forEach(t => {
       const k = t.toLowerCase();
       const list = all.filter(s => match(s, k)).slice(0, 4);
       if (list.length) html += `<section class="block"><h2 class="block-title"><a href="/topic.html?t=${k}">${t}</a>
@@ -319,6 +345,14 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     });
    
     front.innerHTML = html;
+
+    // Fill Most viewed (last 14 days; change 14 to 7, 30, or 0 for all-time)
+    mostViewed(all, 4, 40, 14).then(list => {
+      const blk = document.getElementById('popular-block');
+      if (!blk || !list.length) return;
+      blk.querySelector('.grid').innerHTML = list.map(card).join('');
+      blk.hidden = false;
+    });
 
     /* Particle News widget in the top-right column */
    const side = front.querySelector('.top-grid .side');
