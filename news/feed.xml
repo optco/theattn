@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 11:56:33 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 08:14:01 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Royal Jordanian’s Syria Rule: Some British Passport Holders Need Extra Clearance to Board</title>
+      <link>https://theattn.com/news/2612091013.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612091013.html</guid>
+      <pubDate>Wed, 09 Dec 2026 08:13:00 GMT</pubDate>
+      <description>Royal Jordanian now requires British citizens of “non-British origins” to get OK to Board approval before flying to Syria. The airline does not define the phrase. The rule is an airline policy, not a Syrian entry ban, and Syria cancelled its own prior-approval requirement for British citizens in November.</description>
+      <category>World</category><category>Travel</category>
+      <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Jordanian_JY-AYR_A320.jpg?width=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Pakistan Strikes Taliban Intelligence Hub in Nimroz After Deadly Mine Attack</title>
       <link>https://theattn.com/news/2612081154.html</link>
@@ -267,15 +276,6 @@
       <description>Researchers at the University of Arkansas for Medical Sciences found that ezetimibe, a common cholesterol drug, was associated with far lower Alzheimer's and dementia rates in patient records. The finding is observational and not yet proven in trials.</description>
       <category>Science</category>
       <enclosure url="https://www.clinicaltrialsarena.com/wp-content/uploads/sites/22/2025/04/Roche-CW-feat-img.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>US aid to Israel since 1948 totals about $300 billion, adjusted for inflation</title>
-      <link>https://theattn.com/news/2611021200.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2611021200.html</guid>
-      <pubDate>Mon, 02 Nov 2026 10:00:00 GMT</pubDate>
-      <description>Israel is the largest cumulative recipient of US foreign aid since World War II. Here is what the numbers show, what the current agreement guarantees, and where supporters and critics disagree.</description>
-      <category>World</category>
-      <enclosure url="https://images.unsplash.com/photo-1772299399188-0139d5740004?q=80&amp;w=1170&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
