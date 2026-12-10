@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 09:29:41 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 09:37:55 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Vevo, the Music Video Pioneer, Is Shutting Down After 17 Years</title>
+      <link>https://theattn.com/news/2612101137.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612101137.html</guid>
+      <pubDate>Thu, 10 Dec 2026 09:37:00 GMT</pubDate>
+      <description>Vevo, the company that brought official music videos to YouTube, will wind down operations by March 2027. Its videos have been viewed over 250 billion times. Universal Music and Sony Music will take over sales and video operations, and artists’ videos will stay on YouTube.</description>
+      <category>Entertainment</category><category>Technology</category>
+      <enclosure url="https://images.pexels.com/photos/35777524/pexels-photo-35777524.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Judge Orders US to Process 38,000 Visas Blocked by 75-Country Ban</title>
       <link>https://theattn.com/news/2612101126.html</link>
@@ -267,15 +276,6 @@
       <description>Democrats are projected to win both the Senate and the House in the 3 November midterms, and flipped governor's mansions in Texas, Georgia, Ohio and Iowa.</description>
       <category>World</category>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/9/9f/US_Capitol_east_side.JPG" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>China finds a real-life “Three-Body” star system: a dead star spinning 300 times a second</title>
-      <link>https://theattn.com/news/2611040011.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2611040011.html</guid>
-      <pubDate>Tue, 03 Nov 2026 22:11:00 GMT</pubDate>
-      <description>Astronomers using the FAST telescope found a pulsar locked in a stable dance with a white dwarf and a Sun-like star, and the third star explains why the pulsar is slowing down so oddly.</description>
-      <category>Space</category><category>Science</category>
-      <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/202508_FAST_%28Five-hundred-meter_Aperture_Spherical_radio_Telescope%29.jpg/960px-202508_FAST_%28Five-hundred-meter_Aperture_Spherical_radio_Telescope%29.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
