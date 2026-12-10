@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 08:14:01 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 05:55:09 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Two Men, Two Kinds of Diabetes, Zero Insulin: Inside China’s Stem Cell Breakthrough</title>
+      <link>https://theattn.com/news/2612100754.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612100754.html</guid>
+      <pubDate>Thu, 10 Dec 2026 05:54:00 GMT</pubDate>
+      <description>A 59-year-old in Shanghai has been off insulin since 2021 after doctors turned his blood cells into islet tissue. In a separate case, a Peking University team used a woman's own fat cells to restore insulin production for over a year. The results are striking, but the science is still early.</description>
+      <category>Science</category><category>Health</category>
+      <enclosure url="https://images.unsplash.com/photo-1593491034976-7c1b0c1e7c1e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Royal Jordanian’s Syria Rule: Some British Passport Holders Need Extra Clearance to Board</title>
       <link>https://theattn.com/news/2612091013.html</link>
@@ -267,15 +276,6 @@
       <description>A review of 28 randomized trials found about 10 grams of psyllium a day lowered LDL by roughly 13 mg/dL. The secret is a gel in your gut that traps bile acids, not anything the body absorbs.</description>
       <category>Science</category>
       <enclosure url="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpzHLcb4u_mcmjRWvDXW891qdvfkr10ynMp86WCk757O67GCi-ZXfx9i4&amp;s=10" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Cholesterol drug ezetimibe linked to lower dementia risk in study, but trials are needed</title>
-      <link>https://theattn.com/news/2611032352.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2611032352.html</guid>
-      <pubDate>Tue, 03 Nov 2026 21:52:00 GMT</pubDate>
-      <description>Researchers at the University of Arkansas for Medical Sciences found that ezetimibe, a common cholesterol drug, was associated with far lower Alzheimer's and dementia rates in patient records. The finding is observational and not yet proven in trials.</description>
-      <category>Science</category>
-      <enclosure url="https://www.clinicaltrialsarena.com/wp-content/uploads/sites/22/2025/04/Roche-CW-feat-img.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
