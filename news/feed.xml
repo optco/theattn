@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 09:47:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 03:10:08 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>We Might Live Inside a Giant Cosmic Void—And It Could Solve a 100-Year-Old Physics Puzzle</title>
+      <link>https://theattn.com/news/2612110510.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612110510.html</guid>
+      <pubDate>Fri, 11 Dec 2026 03:10:00 GMT</pubDate>
+      <description>Astronomers Indranil Banik and Vasileios Kalaitzidis say 20 years of data on ripples from the early universe fit much better if the Milky Way sits near the center of a void 2 billion light-years across. If real, it would explain why the universe seems to expand faster nearby than it should.</description>
+      <category>Science</category><category>Space</category>
+      <enclosure url="https://images.pexels.com/photos/35777524/pexels-photo-35777524.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Vevo, the Music Video Pioneer, Is Shutting Down After 17 Years</title>
       <link>https://theattn.com/news/2612101137.html</link>
@@ -267,15 +276,6 @@
       <description>Australian design software giant Canva restructures its workforce, cutting roughly 22% of roles to flatten management and manage rising compute costs associated with AI capabilities.</description>
       <category>Technology</category><category>World</category>
       <enclosure url="https://images.unsplash.com/photo-1730890802243-ed276ffebb79?q=80&amp;w=1171&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Blue Wave Sweeps Midterms: Democrats Seize The House</title>
-      <link>https://theattn.com/news/2611040913.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2611040913.html</guid>
-      <pubDate>Wed, 04 Nov 2026 07:13:00 GMT</pubDate>
-      <description>Democrats are projected to win both the Senate and the House in the 3 November midterms, and flipped governor's mansions in Texas, Georgia, Ohio and Iowa.</description>
-      <category>World</category>
-      <enclosure url="https://upload.wikimedia.org/wikipedia/commons/9/9f/US_Capitol_east_side.JPG" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
