@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 03:31:57 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 08:41:09 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Gunman Livestreams Attack on Milwaukee Mosque, Kills One Before Armed Worshiper Shoots Him Dead</title>
+      <link>https://theattn.com/news/2612120900.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612120900.html</guid>
+      <pubDate>Sat, 12 Dec 2026 07:00:00 GMT</pubDate>
+      <description>A 19-year-old gunman livestreamed himself opening fire outside the Milwaukee Islamic Dawah Center on Friday, killing a 21-year-old volunteer security guard and wounding another person. An armed witness shot the attacker dead before he could enter the mosque. Police are investigating the attack as a targeted hate crime.</description>
+      <category>World</category>
+      <enclosure url="https://images.pexels.com/photos/37268432/pexels-photo-37268432.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>We Might Live Inside a Giant Cosmic Void—And It Could Solve a 100-Year-Old Physics Puzzle</title>
       <link>https://theattn.com/news/2612110510.html</link>
@@ -267,15 +276,6 @@
       <description>The State Bank of Pakistan and the Pakistan Banks Association have launched a bank-funded rewards scheme with quarterly cash draws to steer remittances away from hundi and hawala.</description>
       <category>World</category>
       <enclosure url="https://en.wikipedia.org/wiki/Special:FilePath/StatebankBuilding.jpg?width=800" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Canva Announces Major Restructure Affecting Nearly 1,300 Roles Amid Tech Squeeze</title>
-      <link>https://theattn.com/news/2611051613.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2611051613.html</guid>
-      <pubDate>Thu, 05 Nov 2026 14:13:00 GMT</pubDate>
-      <description>Australian design software giant Canva restructures its workforce, cutting roughly 22% of roles to flatten management and manage rising compute costs associated with AI capabilities.</description>
-      <category>Technology</category><category>World</category>
-      <enclosure url="https://images.unsplash.com/photo-1730890802243-ed276ffebb79?q=80&amp;w=1171&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
