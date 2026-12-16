@@ -1,5 +1,18 @@
 [
   {
+    "id": "2612170000",
+    "url": "/news/2612170000.html",
+    "title": "2026: The Year AI Stopped Chatting and Started Working",
+    "summary": "From agentic coding tools to a narrowing US-China race, 2026 was the year AI became a coworker. Nvidia bought Hugging Face for $13 billion, AMD bought World Labs for $8.2 billion, and Claude Code changed how software is built. But deepfake lawsuits, job losses for young workers and a looming energy bill cast a long shadow.",
+    "image": "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "topics": [
+      "Technology",
+      "Science"
+    ],
+    "breaking": false,
+    "date": "2026-12-17T00:00:00+02:00"
+  },
+  {
     "id": "2612161300",
     "url": "/news/2612161300.html",
     "title": "Creatine Builds Muscle Even Without Exercise, Texas A&M Trial Finds",

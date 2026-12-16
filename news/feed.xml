@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 11:02:53 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 22:05:46 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>2026: The Year AI Stopped Chatting and Started Working</title>
+      <link>https://theattn.com/news/2612170000.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612170000.html</guid>
+      <pubDate>Wed, 16 Dec 2026 22:00:00 GMT</pubDate>
+      <description>From agentic coding tools to a narrowing US-China race, 2026 was the year AI became a coworker. Nvidia bought Hugging Face for $13 billion, AMD bought World Labs for $8.2 billion, and Claude Code changed how software is built. But deepfake lawsuits, job losses for young workers and a looming energy bill cast a long shadow.</description>
+      <category>Technology</category><category>Science</category>
+      <enclosure url="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Creatine Builds Muscle Even Without Exercise, Texas A&amp;M Trial Finds</title>
       <link>https://theattn.com/news/2612161300.html</link>
@@ -267,15 +276,6 @@
       <description>Tour operators are building more 15-day Italy journeys, from the classic Venice to Rome run to new southern routes. Here is what the format offers and why it appeals.</description>
       <category>Travel</category>
       <enclosure url="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Khawaja defends timing of sandpaper revelations, says Smith &quot;wanted to take the blame&quot;</title>
-      <link>https://theattn.com/news/2611090900.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2611090900.html</guid>
-      <pubDate>Mon, 09 Nov 2026 07:00:00 GMT</pubDate>
-      <description>Usman Khawaja says he has thrown nobody under the bus, revealing that Steve Smith talked him out of going public in 2018 and insisting the whole team should share responsibility.</description>
-      <category>Sports</category>
-      <enclosure url="https://live-production.wcms.abc-cdn.net.au/45843f044eaf67a84dbdc1667284049c?impolicy=wcms_crop_resize&amp;cropH=2813&amp;cropW=5000&amp;xPos=0&amp;yPos=60&amp;width=862&amp;height=485" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
