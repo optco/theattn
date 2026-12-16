@@ -1,5 +1,18 @@
 [
   {
+    "id": "2612160800",
+    "url": "/news/2612160800.html",
+    "title": "AI Claims It Cracked the Indus Script. Experts Say Not So Fast.",
+    "summary": "An independent data scientist says he used Claude to read nearly two-thirds of the Indus script's inscriptions. The claim went viral, but a simple test—swapping Tamil for Japanese—produced readings too. Scholars say the method is too flexible to prove a decipherment.",
+    "image": "https://images.pexels.com/photos/12563778/pexels-photo-12563778.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "topics": [
+      "Science",
+      "History"
+    ],
+    "breaking": false,
+    "date": "2026-12-16T08:00:00+02:00"
+  },
+  {
     "id": "2612130934",
     "url": "/news/2612130934.html",
     "title": "A Wristband That Calms Tics: Nottingham’s Tourette Device Shows 25% Drop in Symptoms",

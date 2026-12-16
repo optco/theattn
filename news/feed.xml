@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 13:30:16 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 06:40:21 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>AI Claims It Cracked the Indus Script. Experts Say Not So Fast.</title>
+      <link>https://theattn.com/news/2612160800.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612160800.html</guid>
+      <pubDate>Wed, 16 Dec 2026 06:00:00 GMT</pubDate>
+      <description>An independent data scientist says he used Claude to read nearly two-thirds of the Indus script's inscriptions. The claim went viral, but a simple test—swapping Tamil for Japanese—produced readings too. Scholars say the method is too flexible to prove a decipherment.</description>
+      <category>Science</category><category>History</category>
+      <enclosure url="https://images.pexels.com/photos/12563778/pexels-photo-12563778.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>A Wristband That Calms Tics: Nottingham’s Tourette Device Shows 25% Drop in Symptoms</title>
       <link>https://theattn.com/news/2612130934.html</link>
@@ -267,15 +276,6 @@
       <description>Once enamel is gone, it is gone for good. A protein gel from the University of Nottingham just rebuilt it in the lab, and a first product is already heading for human testing.</description>
       <category>Science</category>
       <enclosure url="https://mediasvc.eurekalert.org/Api/v1/Multimedia/7aa23f6e-a868-4460-bec3-fa9b11b8fa5e/Rendition/thumbnail/Content/Public" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Living drugs: the promise and pitfalls of CAR T-cell therapy</title>
-      <link>https://theattn.com/news/2611061100.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2611061100.html</guid>
-      <pubDate>Fri, 06 Nov 2026 09:00:00 GMT</pubDate>
-      <description>CAR T-cell therapy turns a patient's own immune cells into a precision weapon against cancer, but toxicity, cost and manufacturing delays still limit who can benefit.</description>
-      <category>Science</category>
-      <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/CAR_T-cell_Therapy.svg?width=800" type="image/svg+xml" length="0"/>
     </item>
   </channel>
 </rss>
