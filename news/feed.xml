@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 11:13:49 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 11:39:25 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Trump Vetoes Epstein Files Bill—and Congress Fires Back</title>
+      <link>https://theattn.com/news/2612171330.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2612171330.html</guid>
+      <pubDate>Thu, 17 Dec 2026 11:30:00 GMT</pubDate>
+      <description>President Trump rejected the Epstein Files Transparency Act II minutes before it would have become law, saying it would harm victims. Lawmakers from both parties accused him of protecting a cover-up and moved to override the veto.</description>
+      <category>World</category>
+      <enclosure url="https://images.pexels.com/photos/32905787/pexels-photo-32905787.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>CRISPR Cuts HIV Out of Human Cells—and Stops It Spreading</title>
       <link>https://theattn.com/news/2612171040.html</link>
@@ -267,15 +276,6 @@
       <description>Dubbed a pill that could &quot;annihilate&quot; solid tumours, AOH1996 is now in human trials for solid cancers and leukaemia. Here is what the science really shows.</description>
       <category>Science</category>
       <enclosure url="https://images.pexels.com/photos/3992930/pexels-photo-3992930.jpeg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Shadows of Division: How Israel’s Separation Wall Compares to the Berlin Wall</title>
-      <link>https://theattn.com/news/2611091530.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2611091530.html</guid>
-      <pubDate>Mon, 09 Nov 2026 13:30:00 GMT</pubDate>
-      <description>On the anniversary of the Berlin Wall’s fall, a look at how the West Bank barrier compares in length, height and purpose, and where the comparison breaks down.</description>
-      <category>World</category><category>History</category>
-      <enclosure url="https://www.aljazeera.com/wp-content/uploads/2026/11/Interactive-Berlin-Israel-separation-wall-1794201380.jpg?resize=770%2C513&amp;quality=80" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
