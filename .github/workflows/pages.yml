@@ -2,7 +2,7 @@ name: Build manifest
 on:
   push:
     paths:
-      - 'news/*.html'
+      - 'news/**/*.html'
   workflow_dispatch:
 permissions:
   contents: write
