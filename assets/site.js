@@ -6,6 +6,20 @@ function topicsOf(s) {
     .filter(Boolean);
 }
 (() => {
+    // Favicons for every page (replaces any old ones in the HTML)
+  document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')
+    .forEach(el => el.remove());
+  [
+    { rel: 'icon', type: 'image/x-icon', href: '/fav/favicon.ico' },
+    { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/fav/favicon-32x32.png' },
+    { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/fav/favicon-16x16.png' },
+    { rel: 'apple-touch-icon', sizes: '180x180', href: '/fav/apple-touch-icon.png' },
+    { rel: 'manifest', href: '/fav/site.webmanifest' }
+  ].forEach(attrs => {
+    const link = document.createElement('link');
+    Object.entries(attrs).forEach(([k, v]) => link.setAttribute(k, v));
+    document.head.appendChild(link);
+  });
   // Load Space Grotesk once, on every page that uses this script
   if (!document.querySelector('link[data-fonts]')) {
     const f = document.createElement('link');
