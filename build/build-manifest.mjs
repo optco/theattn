@@ -11,12 +11,13 @@ const decode = s => s
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const get = (html, re) => decode((html.match(re) || [])[1]?.trim() || '');
 
-const stories = fs.readdirSync(DIR)
-  .filter(f => /^\d{10}\.html$/.test(f))
-  .sort().reverse()
+const stories = fs.readdirSync(DIR, { recursive: true })
+  .map(f => f.replaceAll('\\', '/'))
+  .filter(f => /^(\d{4}\/\d{2}\/)?\d{10}\.html$/.test(f))
+  .sort((a, b) => b.slice(-15).localeCompare(a.slice(-15)))
   .map(f => {
     const h = fs.readFileSync(`${DIR}/${f}`, 'utf8');
-    const id = f.replace('.html', '');
+    const id = f.slice(-15, -5);
     return {
       id,
       url: `/news/${f}`,
