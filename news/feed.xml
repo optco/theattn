@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 22:46:11 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 23:52:53 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>FDA Approves Glemway, a New Dual-Action Weight Loss Shot. Here Is What It Does.</title>
+      <link>https://theattn.com/news/2026/12/2612190150.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2026/12/2612190150.html</guid>
+      <pubDate>Fri, 18 Dec 2026 23:50:00 GMT</pubDate>
+      <description>Glemway combines semaglutide and cagrilintide in one weekly injection. In a 68-week trial, people lost an average of 22.7% of their body weight, or 54 pounds. Retatrutide, often called Reta, is not approved yet.</description>
+      <category>Science</category><category>Health</category>
+      <enclosure url="https://images.pexels.com/photos/32532049/pexels-photo-32532049.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Four Days In, GPT-6.3 Astra Is Already Doing Things Nobody Expected</title>
       <link>https://theattn.com/news/2026/12/2612180045.html</link>
@@ -267,15 +276,6 @@
       <description>Chinese engineers built a comb that sends treatment deep into hair follicles, restoring about 98% of hair on bald patches in mice within four weeks.</description>
       <category>Science</category><category>Technology</category>
       <enclosure url="https://cdn.i-scmp.com/sites/default/files/styles/540x360/public/d8/images/canvas/2026/11/17/eedbe2e7-fc7e-4a5a-9d5e-f0eb4e07e846_4dd0dc34.jpg?itok=A4BJ4Gro&amp;v=1794905335" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Which Chinese Car Brands Are Most Trusted, and Which Are Not</title>
-      <link>https://theattn.com/news/2611210114.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2611210114.html</guid>
-      <pubDate>Fri, 20 Nov 2026 23:14:00 GMT</pubDate>
-      <description>Geely and BYD earn the strongest reputations for quality, while MG sits near the bottom of Western reliability surveys. Here is how the top and bottom Chinese brands compare.</description>
-      <category>Automobile</category>
-      <enclosure url="https://images.unsplash.com/photo-1694027655519-016c93b014e6?w=1200&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
