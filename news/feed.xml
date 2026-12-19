@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 21:51:45 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 21:57:31 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>After 20 Years, Metformin Is No Longer First-Line for Type 2 Diabetes</title>
+      <link>https://theattn.com/news/2026/12/2612192357.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2026/12/2612192357.html</guid>
+      <pubDate>Sat, 19 Dec 2026 21:57:00 GMT</pubDate>
+      <description>The American Diabetes Association's 2027 guidelines demote the cheap pill to third-line therapy. SGLT2 inhibitors and GLP-1 drugs now come first for most adults. But doctors say patients should not stop taking metformin on their own.</description>
+      <category>Science</category><category>Health</category>
+      <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/Metformin%20500mg%20Tablets.jpg?width=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>13 Days, 5 Countries: What a ZAR 54,000 UK and Ireland Coach Tour Really Delivers</title>
       <link>https://theattn.com/news/2026/12/2612192340.html</link>
@@ -267,15 +276,6 @@
       <description>A 10-year-old boy from Pakistan arrived with a stomach ache. Scans revealed a rare fetus in fetu, a twin that stayed hidden inside him for a decade.</description>
       <category>Science</category>
       <enclosure url="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Fetus_in_fetu_Computed_Tomography_scan.jpg/1280px-Fetus_in_fetu_Computed_Tomography_scan.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Stopping GLP-1 Drugs Linked to Higher Heart Risk, but the Study Can't Prove Cause</title>
-      <link>https://theattn.com/news/2611292348.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2611292348.html</guid>
-      <pubDate>Sun, 29 Nov 2026 21:48:00 GMT</pubDate>
-      <description>A large Italian study found people with type 2 diabetes who stopped GLP-1 drugs had about twice the rate of heart attack, stroke or death. Experts note the design cannot show that quitting caused the difference.</description>
-      <category>Science</category><category>Lifestyle</category>
-      <enclosure url="https://ysm-res.cloudinary.com/image/upload/c_fill,f_auto,g_faces:auto,h_960,q_auto,w_1280/v1/yms/prod/b2267b6b-e301-4d70-9862-3b331519806e" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
