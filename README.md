@@ -159,7 +159,7 @@ News develops rapidly. While we strive to summarize reported facts accurately, t
 ## 4. Corrections & Takedown Requests
 If you are a copyright holder, publisher, or journalist and believe that any content, quote, image, or attribution on theattn.com infringes your rights or requires correction, please contact us directly before taking formal action. We review and respond to good-faith requests promptly.
 
-* **Email:** [info@theattn.com]
+* **Email:** info @itesteye. com
 * **Please include:** The exact URL on theattn.com, a description of the content in question, and proof of ownership or the requested correction/removal.
 
 ## License
