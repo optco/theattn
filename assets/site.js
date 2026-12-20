@@ -110,7 +110,7 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
       <nav aria-label="Footer">${TOPICS.map(t => `<a href="/topic.html?t=${t.toLowerCase()}">${t}</a>`).join('')}</nav>
       <div class="social" aria-label="Follow TheAttn">${SOCIALS.map(([n, icon, h]) =>
         `<a href="${h}" target="_blank" rel="noopener" aria-label="TheAttn on ${n}" title="${n}"><i class="${icon}"></i></a>`).join('')}</div>
-      <p>&copy; ${new Date().getFullYear()} theattn: All rights reserved.</p>
+      <p>&copy; ${new Date().getFullYear()} theattn: All rights reserved. &middot; <a href="/disclaimer.html">Disclaimer</a></p>
     </div></footer>`;
   /* ----- Site-wide visit counter (footer) ----- */
   (async () => {
