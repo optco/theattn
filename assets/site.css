@@ -6,6 +6,8 @@
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --wrap:1200px;
 }
+.site-footer p a{color:#fff;font-weight:600}
+.site-footer p a:hover{text-decoration:underline}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans)}
