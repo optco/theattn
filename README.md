@@ -140,6 +140,28 @@ npx wrangler deploy
 4. Rebuild `news/manifest.json` when publishing stories.
 5. Open a pull request.
 
+# Disclaimer, Attribution & Takedown Policy
+
+**Last Updated:** December 2026
+
+## 1. Independent Curation & Editorial Independence
+theattn.com is an independent news aggregation and briefing platform. We curate publicly reported facts and current events, restructure them into concise summaries for readability, and direct readers to the original reporting. All views, commentary, and editorial framing belong solely to theattn.com unless explicitly quoted and attributed.
+
+## 2. Copyright & Fair Dealing Notice
+We respect the intellectual property rights of journalists, publishers, and content creators.
+* **Original Summaries:** We do not reproduce full articles. All summaries are written independently based on underlying facts and publicly available information.
+* **Attribution:** We make every effort to credit the original publication and author (where available) and provide a direct hyperlink to the source article.
+* **Third-Party Media:** Images, trademarks, and brand logos appearing on theattn.com are either original, sourced from public-domain/licensed libraries, or provided via official press kits.
+
+## 3. Accuracy & No Liability
+News develops rapidly. While we strive to summarize reported facts accurately, theattn.com makes no guarantees regarding the completeness, timeliness, or absolute accuracy of third-party reports referenced on this site. Readers should verify critical information directly with the linked primary sources. Nothing on this site constitutes legal, financial, or professional advice.
+
+## 4. Corrections & Takedown Requests
+If you are a copyright holder, publisher, or journalist and believe that any content, quote, image, or attribution on theattn.com infringes your rights or requires correction, please contact us directly before taking formal action. We review and respond to good-faith requests promptly.
+
+* **Email:** [info@theattn.com]
+* **Please include:** The exact URL on theattn.com, a description of the content in question, and proof of ownership or the requested correction/removal.
+
 ## License
 
 No license file is currently included in this repository.
