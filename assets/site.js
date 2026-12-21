@@ -195,10 +195,17 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
   if (bylineEl) {
     const pageUrl = location.origin + location.pathname;
     const pageTitle = document.querySelector('article.story h1')?.textContent.trim() || document.title;
-    const u = encodeURIComponent(pageUrl), t = encodeURIComponent(pageTitle);
+    const pageDesc = (
+      document.querySelector('article.story .dek')?.textContent ||
+      document.querySelector('meta[property="og:description"]')?.content ||
+      document.querySelector('meta[name="description"]')?.content ||
+      ''
+    ).trim();
+    const fbQuote = pageDesc ? `${pageTitle} — ${pageDesc}` : pageTitle;
+    const u = encodeURIComponent(pageUrl), t = encodeURIComponent(pageTitle), q = encodeURIComponent(fbQuote);
     const links = [
       ['X', 'fa-brands fa-x-twitter', `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
-      ['Facebook', 'fa-brands fa-facebook-f', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+      ['Facebook', 'fa-brands fa-facebook-f', `https://www.facebook.com/sharer/sharer.php?u=${u}&quote=${q}`],
       ['WhatsApp', 'fa-brands fa-whatsapp', `https://wa.me/?text=${t}%20${u}`],
       ['LinkedIn', 'fa-brands fa-linkedin-in', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
       ['Email', 'fa-solid fa-envelope', `mailto:?subject=${t}&body=${u}`]
@@ -213,7 +220,7 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     bylineEl.after(bar);
 
     bar.querySelector('.share-native')?.addEventListener('click', () =>
-      navigator.share({ title: pageTitle, url: pageUrl }).catch(() => {}));
+      navigator.share({ title: pageTitle, text: pageDesc, url: pageUrl }).catch(() => {}));
     const copyBtn = bar.querySelector('.share-copy');
     copyBtn.addEventListener('click', async () => {
       const icon = copyBtn.querySelector('i');
