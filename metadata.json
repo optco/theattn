@@ -1,0 +1,8 @@
+{
+  "name": "theattn: News That Matters",
+  "description": "Latest news from Pakistan and around the world: politics, science, sports and breaking stories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

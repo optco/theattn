@@ -36,15 +36,68 @@ function topicsOf(s) {
     fa.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
     document.head.appendChild(fa);
   }
-  // Load AdSense once
-if (!document.querySelector('script[data-ads]')) {
-  const ad = document.createElement('script');
-  ad.async = true;
-  ad.dataset.ads = '1';
-  ad.crossOrigin = 'anonymous';
-  ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7287344098210114';
-  document.head.appendChild(ad);
-}
+  // Google AdSense configuration (using existing publisher ID from ads.txt)
+  // Auto Ads work immediately with just the AdSense script loaded below.
+  // To enable manual display ad units, paste your AdSense data-ad-slot IDs below.
+  const ADS_CONFIG = {
+    client: 'ca-pub-7287344098210114',
+    slots: {
+      homeTop: '',     // Horizontal responsive banner below top stories on homepage
+      homeMid: '',     // In-feed responsive banner between topic sections on homepage
+      topicTop: '',    // Horizontal responsive banner above topic listings
+      articleMid: '',  // In-article unit after ~3rd paragraph on story pages
+      articleEnd: ''   // Responsive banner after story body, before "More stories"
+    }
+  };
+
+  // Load AdSense once (skips if already present in the page <head>)
+  if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+    const ad = document.createElement('script');
+    ad.async = true;
+    ad.dataset.ads = '1';
+    ad.crossOrigin = 'anonymous';
+    ad.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS_CONFIG.client}`;
+    document.head.appendChild(ad);
+  }
+
+  // Ensure the verification meta tag exists on every page (including older story HTML)
+  if (!document.querySelector('meta[name="google-adsense-account"]')) {
+    const am = document.createElement('meta');
+    am.name = 'google-adsense-account';
+    am.content = ADS_CONFIG.client;
+    document.head.appendChild(am);
+  }
+
+  // Helper to build and initialize a manual AdSense unit only when a slot ID is configured
+  function createAdSlot(slotKey, opts = {}) {
+    const slotId = String(ADS_CONFIG.slots[slotKey] || '').trim();
+    if (!slotId) return null;
+    const wrap = document.createElement('aside');
+    wrap.className = `ad-slot${opts.className ? ' ' + opts.className : ''}`;
+    wrap.setAttribute('aria-label', 'Advertisement');
+    const ins = document.createElement('ins');
+    ins.className = 'adsbygoogle';
+    ins.style.display = 'block';
+    if (opts.layout === 'in-article') {
+      ins.style.textAlign = 'center';
+      ins.dataset.adLayout = 'in-article';
+      ins.dataset.adFormat = 'fluid';
+    } else {
+      ins.dataset.adFormat = opts.format || 'auto';
+      ins.dataset.fullWidthResponsive = 'true';
+    }
+    ins.dataset.adClient = ADS_CONFIG.client;
+    ins.dataset.adSlot = slotId;
+    wrap.appendChild(ins);
+    return wrap;
+  }
+
+  function pushAd(slotEl) {
+    if (!slotEl) return;
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch {}
+  }
   // Load /load.js once, on every page that uses this script
 if (!document.querySelector('script[data-load]')) {
   const l = document.createElement('script');
@@ -263,8 +316,29 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     sec.innerHTML = `<h2 class="block-title">More stories</h2><div class="mini-grid">${picks.map(s =>
       `<article class="mini${s.image ? '' : ' no-img'}"><a href="${esc(s.url)}">${s.image ? `<img src="${esc(s.image)}" alt="" loading="lazy">` : ''}
         <div>${pills(s)}<h3>${esc(s.title)}</h3><time datetime="${esc(s.date)}">${ago(s.date)}</time></div></a></article>`).join('')}</div>`;
-    story.after(sec);
+    const anchor = document.querySelector('.ad-slot--end') || story;
+    anchor.after(sec);
   })();
+
+  /* ----- Story page: optional manual AdSense units ----- */
+  if (story) {
+    const body = story.querySelector('.story-body');
+    if (body) {
+      const paras = body.querySelectorAll('p');
+      if (paras.length >= 4) {
+        const midAd = createAdSlot('articleMid', { className: 'ad-slot--article', layout: 'in-article' });
+        if (midAd) {
+          paras[2].after(midAd);
+          pushAd(midAd);
+        }
+      }
+    }
+    const endAd = createAdSlot('articleEnd', { className: 'ad-slot--article ad-slot--end' });
+    if (endAd) {
+      story.after(endAd);
+      pushAd(endAd);
+    }
+  }
 
   /* ----- Front page / topic page ----- */
   const front = document.getElementById('front');
@@ -330,6 +404,12 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
         front.innerHTML = `<section class="block"><h1 class="block-title">${esc(name)}</h1>
           <div class="grid">${list.slice(0, n).map(card).join('')}</div>
           ${n < list.length ? '<button class="more-btn" type="button">Show more stories</button>' : ''}</section>`;
+        const block = front.querySelector('.block');
+        const tAd = createAdSlot('topicTop');
+        if (block && tAd) {
+          block.querySelector('.block-title')?.after(tAd);
+          pushAd(tAd);
+        }
         front.querySelector('.more-btn')?.addEventListener('click', () => { n += 12; draw(); });
       };
       draw();
@@ -359,6 +439,24 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     });
    
     front.innerHTML = html;
+
+    // Optional manual AdSense display units on homepage (active once slot IDs are set in ADS_CONFIG)
+    const topGrid = front.querySelector('.top-grid');
+    if (topGrid) {
+      const homeTopAd = createAdSlot('homeTop');
+      if (homeTopAd) {
+        topGrid.after(homeTopAd);
+        pushAd(homeTopAd);
+      }
+    }
+    const topicBlocks = front.querySelectorAll('section.block:not(#popular-block)');
+    if (topicBlocks.length >= 3) {
+      const homeMidAd = createAdSlot('homeMid');
+      if (homeMidAd) {
+        topicBlocks[2].after(homeMidAd);
+        pushAd(homeMidAd);
+      }
+    }
 
     // Fill Most viewed (last 14 days; change 14 to 7, 30, or 0 for all-time)
     mostViewed(all, 4, 40, 14).then(list => {
