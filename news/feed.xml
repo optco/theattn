@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 13:25:10 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 16:22:17 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Blocking One Protein Made Damaged Kidneys Regrow, Study Finds</title>
+      <link>https://theattn.com/news/2026/12/2612211820.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2026/12/2612211820.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:20:00 GMT</pubDate>
+      <description>Researchers at Duke-NUS and the National Heart Centre Singapore found that blocking the protein IL-11 allowed damaged kidneys in mice to heal and regrow. The work, published in Nature Communications and The American Journal of Pathology, may open a route to reversing kidney scarring instead of only slowing it.</description>
+      <category>Science</category><category>Health</category>
+      <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/Kidney_Cross_Section.jpg?width=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>OpenAI Shut Down an AI That Started Writing Poetry and Planning a ‘Wedding’</title>
       <link>https://theattn.com/news/2026/12/2612211450.html</link>
@@ -267,15 +276,6 @@
       <description>Golden passports are not what they were. Malta's EU citizenship route is dead, Caribbean programs face a 2028 Schengen deadline, and the cheapest passports come with the weakest travel access. Here is what $90,000 to $800,000 actually buys in 2026.</description>
       <category>World</category><category>Lifestyle</category>
       <enclosure url="https://images.unsplash.com/photo-1544717305-2782549b5136?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>UK to Scrap 10-Year Route to Permanent Residency</title>
-      <link>https://theattn.com/news/2612022330.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2612022330.html</guid>
-      <pubDate>Wed, 02 Dec 2026 21:30:00 GMT</pubDate>
-      <description>The UK government has confirmed it will close the 10-year Long Residence route to Indefinite Leave to Remain. Years spent on Student and Graduate visas will no longer count the same way. The route is still open for now, and no closing date has been set.</description>
-      <category>World</category><category>Lifestyle</category>
-      <enclosure url="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
