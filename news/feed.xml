@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 16:22:17 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 16:34:38 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Optogenetics Won a Nobel Prize. Now It Is Giving Blind Patients Back Some Sight.</title>
+      <link>https://theattn.com/news/2026/12/2612221830.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2026/12/2612221830.html</guid>
+      <pubDate>Tue, 22 Dec 2026 16:30:00 GMT</pubDate>
+      <description>Three clinical programs are reporting vision gains in people with advanced retinitis pigmentosa. The therapies turn surviving retinal cells into light sensors. None restore normal vision, but some patients can now detect objects and navigate.</description>
+      <category>Science</category><category>Health</category>
+      <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/Fundus%20of%20patient%20with%20retinitis%20pigmentosa,%20mid%20stage.jpg?width=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Blocking One Protein Made Damaged Kidneys Regrow, Study Finds</title>
       <link>https://theattn.com/news/2026/12/2612211820.html</link>
@@ -267,15 +276,6 @@
       <description>Anthropic says its Claude AI discovered a theoretical shortcut against lattice-based cryptography, the math behind the internet’s next-generation encryption. The catch: it would need a quantum computer far beyond anything that exists, and it does not threaten anything in use today. Here is what was found, what could go wrong, and why experts are calm.</description>
       <category>Technology</category><category>Science</category>
       <enclosure url="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>The Real Cost of a Second Passport in 2026 and What It Actually Buys You</title>
-      <link>https://theattn.com/news/2612041200.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2612041200.html</guid>
-      <pubDate>Fri, 04 Dec 2026 10:00:00 GMT</pubDate>
-      <description>Golden passports are not what they were. Malta's EU citizenship route is dead, Caribbean programs face a 2028 Schengen deadline, and the cheapest passports come with the weakest travel access. Here is what $90,000 to $800,000 actually buys in 2026.</description>
-      <category>World</category><category>Lifestyle</category>
-      <enclosure url="https://images.unsplash.com/photo-1544717305-2782549b5136?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
