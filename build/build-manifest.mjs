@@ -1,4 +1,8 @@
-// Scans /news for story files named YYMMDDHHMM.html and writes news/manifest.json and news/feed.xml
+// Scans /news recursively for story files named:
+//   - news/YYMMDDHHMM.html
+//   - news/YYYY/MM/YYMMDDHHMM.html
+//   - news/YYYY/MM/DDHHMM.html   (1- or 2-digit month supported; ID reconstructed as YYMMDDHHMM)
+// Writes news/manifest.json and news/feed.xml.
 // Filenames are treated as South Africa time (SAST, +02:00). Change TZ if that ever changes.
 import fs from 'node:fs';
 
@@ -11,16 +15,24 @@ const decode = s => s
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const get = (html, re) => decode((html.match(re) || [])[1]?.trim() || '');
 
+function storyIdFromRelPath(rel) {
+  let m = rel.match(/(?:^|\/)(\d{10})\.html$/);
+  if (m) return m[1];
+  m = rel.match(/^(\d{4})\/(\d{1,2})\/(\d{6})\.html$/);
+  if (m) return m[1].slice(2) + m[2].padStart(2, '0') + m[3];
+  return null;
+}
+
 const stories = fs.readdirSync(DIR, { recursive: true })
   .map(f => f.replaceAll('\\', '/'))
-  .filter(f => /^(\d{4}\/\d{2}\/)?\d{10}\.html$/.test(f))
-  .sort((a, b) => b.slice(-15).localeCompare(a.slice(-15)))
-  .map(f => {
-    const h = fs.readFileSync(`${DIR}/${f}`, 'utf8');
-    const id = f.slice(-15, -5);
+  .map(rel => ({ rel, id: storyIdFromRelPath(rel) }))
+  .filter(x => x.id !== null)
+  .sort((a, b) => b.id.localeCompare(a.id))
+  .map(({ rel, id }) => {
+    const h = fs.readFileSync(`${DIR}/${rel}`, 'utf8');
     return {
       id,
-      url: `/news/${f}`,
+      url: `/news/${rel}`,
       title: get(h, /<title>(.*?)(?:\s*\|[^|]*)?<\/title>/s),
       summary: get(h, /<meta name="description" content="(.*?)"/s),
       image: get(h, /<meta property="og:image" content="(.*?)"/s),
