@@ -20,8 +20,8 @@ function topicsOf(s) {
     Object.entries(attrs).forEach(([k, v]) => link.setAttribute(k, v));
     document.head.appendChild(link);
   });
-  // Load Space Grotesk once, on every page that uses this script
-  if (!document.querySelector('link[data-fonts]')) {
+  // Load Space Grotesk once (skips pages that already load it statically in <head>)
+  if (!document.querySelector('link[data-fonts], link[href*="Space+Grotesk"]')) {
     const f = document.createElement('link');
     f.rel = 'stylesheet';
     f.dataset.fonts = '1';
@@ -115,8 +115,10 @@ if (!document.querySelector('script[data-load]')) {
     rss.href = '/news/feed.xml';
     document.head.appendChild(rss);
   }
-  // Nav + home sections, in this order. Add or remove topics here.
-  const TOPICS = ['Popular','World','Science','Health','Technology','Space','Travel','History','Entertainment','Sports','Automobile','Lifestyle'];
+  // Nav + home sections. Core tabs stay directly visible in the header; secondary topics live under "More".
+  const PRIMARY_TOPICS = ['Popular','World','Science','Health','Technology','Lifestyle'];
+  const MORE_TOPICS = ['Space','Travel','History','Entertainment','Sports','Automobile'];
+  const TOPICS = [...PRIMARY_TOPICS, ...MORE_TOPICS];
   const params = new URLSearchParams(location.search);
   const activeTopic = (params.get('t') || '').toLowerCase();
 
@@ -132,7 +134,19 @@ if (!document.querySelector('script[data-load]')) {
   // All of a story's topics as rounded pills (no commas)
   const pills = s => `<span class="tags">${topicsOf(s).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</span>`;
 
+  // Shared cached manifest loader for search, homepage, and related stories
+  let manifestPromise = null;
+  const loadManifest = () => {
+    if (!manifestPromise) {
+      manifestPromise = fetch('/news/manifest.json')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(list => [...list].sort((a, b) => new Date(b.date) - new Date(a.date)));
+    }
+    return manifestPromise;
+  };
+
   /* ----- Header ----- */
+const moreActive = MORE_TOPICS.some(t => t.toLowerCase() === activeTopic);
 const hdr = document.getElementById('site-header');
 if (hdr) hdr.innerHTML = `
   <div class="datebar"><div class="wrap">
@@ -141,12 +155,113 @@ if (hdr) hdr.innerHTML = `
 </div></div>
   <header class="masthead"><div class="wrap">
     <a class="logo" href="/" aria-label="TheAttn home"><img src="/assets/logo.png" alt="TheAttn" height="34"></a>
-    <nav class="topics" aria-label="Topics">${TOPICS.map(t => {
+    <nav class="topics" aria-label="Topics">${PRIMARY_TOPICS.map(t => {
       const k = t.toLowerCase();
-      return `<a href="/topic.html?t=${k}" class="${k === 'breaking' ? 'is-breaking ' : ''}${k === activeTopic ? 'is-active' : ''}">${t}</a>`;
+      return `<a href="/topic.html?t=${k}" class="${k === activeTopic ? 'is-active' : ''}">${t}</a>`;
     }).join('')}</nav>
+    <div class="header-actions">
+      <details class="nav-more${moreActive ? ' is-active' : ''}">
+        <summary>More <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <div class="nav-more-menu" role="menu">${MORE_TOPICS.map(t => {
+          const k = t.toLowerCase();
+          return `<a role="menuitem" href="/topic.html?t=${k}" class="${k === activeTopic ? 'is-active' : ''}">${t}</a>`;
+        }).join('')}</div>
+      </details>
+      <button type="button" class="search-btn" id="open-search" aria-label="Search stories" title="Search stories (/)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+    </div>
   </div></header>`;
 hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', block:'nearest'});
+
+  // Close "More" dropdown when clicking outside or pressing Escape
+  const moreMenu = hdr?.querySelector('.nav-more');
+  if (moreMenu) {
+    document.addEventListener('click', e => {
+      if (moreMenu.open && !moreMenu.contains(e.target)) moreMenu.open = false;
+    });
+  }
+
+  /* ----- Client-side search overlay ----- */
+  const searchOverlay = document.createElement('div');
+  searchOverlay.className = 'search-overlay';
+  searchOverlay.hidden = true;
+  searchOverlay.setAttribute('role', 'dialog');
+  searchOverlay.setAttribute('aria-modal', 'true');
+  searchOverlay.setAttribute('aria-label', 'Search TheAttn stories');
+  searchOverlay.innerHTML = `
+    <div class="search-dialog">
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="search-input" placeholder="Search headlines, topics, or keywords..." autocomplete="off">
+        <button type="button" class="search-close" id="close-search" aria-label="Close search"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="search-meta" id="search-meta">Type to search all published stories</div>
+      <div class="search-results" id="search-results"></div>
+    </div>`;
+  document.body.appendChild(searchOverlay);
+
+  const searchInput = searchOverlay.querySelector('#search-input');
+  const searchMeta = searchOverlay.querySelector('#search-meta');
+  const searchResults = searchOverlay.querySelector('#search-results');
+
+  const renderSearch = async () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      searchMeta.textContent = 'Type to search all published stories';
+      searchResults.innerHTML = '';
+      return;
+    }
+    let all;
+    try { all = await loadManifest(); }
+    catch {
+      searchMeta.textContent = 'Could not load stories right now.';
+      return;
+    }
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hits = all.filter(s => {
+      const hay = `${s.title} ${s.summary} ${topicsOf(s).join(' ')}`.toLowerCase();
+      return terms.every(term => hay.includes(term));
+    });
+    searchMeta.textContent = hits.length === 1 ? '1 matching story' : `${hits.length} matching stories`;
+    if (!hits.length) {
+      searchResults.innerHTML = '<p class="search-empty">No stories matched your search. Try another keyword.</p>';
+      return;
+    }
+    searchResults.innerHTML = hits.slice(0, 20).map(s => `
+      <a class="search-hit${s.image ? '' : ' no-img'}" href="${esc(s.url)}">
+        <div>
+          <div class="meta">${pills(s)}<time datetime="${esc(s.date)}">${ago(s.date)}</time></div>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.summary)}</p>
+        </div>
+        ${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy">` : ''}
+      </a>`).join('');
+  };
+
+  const openSearch = () => {
+    searchOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    searchInput.focus();
+    loadManifest().catch(() => {});
+  };
+  const closeSearch = () => {
+    searchOverlay.hidden = true;
+    document.body.style.overflow = '';
+  };
+  hdr?.querySelector('#open-search')?.addEventListener('click', openSearch);
+  searchOverlay.querySelector('#close-search')?.addEventListener('click', closeSearch);
+  searchOverlay.addEventListener('click', e => { if (e.target === searchOverlay) closeSearch(); });
+  searchInput.addEventListener('input', renderSearch);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (!searchOverlay.hidden) closeSearch();
+      if (moreMenu?.open) moreMenu.open = false;
+    } else if (e.key === '/' && searchOverlay.hidden && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
+      e.preventDefault();
+      openSearch();
+    }
+  });
 
   /* ----- Footer ----- */
   const SOCIALS = [
@@ -314,15 +429,42 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
       byline.append(s);
     } catch {}
   })();
-  /* ----- More stories (end of story pages) ----- */
+  /* ----- Story page: reading time & top progress bar ----- */
   const story = document.querySelector('article.story');
+  if (story) {
+    const bodyEl = story.querySelector('.story-body');
+    const bylineNode = story.querySelector('.byline');
+    if (bodyEl && bylineNode) {
+      const words = (bodyEl.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+      if (words >= 80) {
+        const mins = Math.max(1, Math.round(words / 220));
+        const rt = document.createElement('span');
+        rt.textContent = ` · ${mins} min read`;
+        bylineNode.append(rt);
+      }
+      const prog = document.createElement('div');
+      prog.className = 'read-progress';
+      prog.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(prog);
+      const updateProg = () => {
+        const rect = bodyEl.getBoundingClientRect();
+        const total = Math.max(1, bodyEl.offsetHeight - window.innerHeight * 0.5);
+        const done = Math.min(total, Math.max(0, -rect.top + window.innerHeight * 0.15));
+        prog.style.width = `${(done / total) * 100}%`;
+      };
+      window.addEventListener('scroll', updateProg, { passive: true });
+      window.addEventListener('resize', updateProg, { passive: true });
+      updateProg();
+    }
+  }
+
+  /* ----- More stories (end of story pages) ----- */
   if (story) (async () => {
     const here = storyIdFromPath(location.pathname);
     const pageTopics = (document.querySelector('meta[name="topic"]')?.content || '')
       .toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
     let all;
-    try { all = await (await fetch('/news/manifest.json')).json(); } catch { return; }
-    all.sort((a, b) => new Date(b.date) - new Date(a.date));
+    try { all = await loadManifest(); } catch { return; }
     const others = all.filter(s => s.id !== here);
     const same = others.filter(s => topicsOf(s).some(t => pageTopics.includes(t.toLowerCase())));
     const picks = [...same, ...others.filter(s => !same.includes(s))].slice(0, 6);
@@ -330,7 +472,7 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     const sec = document.createElement('section');
     sec.className = 'more-stories';
     sec.innerHTML = `<h2 class="block-title">More stories</h2><div class="mini-grid">${picks.map(s =>
-      `<article class="mini${s.image ? '' : ' no-img'}"><a href="${esc(s.url)}">${s.image ? `<img src="${esc(s.image)}" alt="" loading="lazy">` : ''}
+      `<article class="mini${s.image ? '' : ' no-img'}"><a href="${esc(s.url)}">${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy">` : ''}
         <div>${pills(s)}<h3>${esc(s.title)}</h3><time datetime="${esc(s.date)}">${ago(s.date)}</time></div></a></article>`).join('')}</div>`;
     const anchor = document.querySelector('.ad-slot--end') || story;
     anchor.after(sec);
@@ -363,7 +505,7 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
   const meta = s => `<div class="meta">${s.breaking
     ? '<span class="tag-breaking">Breaking</span>'
     : pills(s)}<time datetime="${esc(s.date)}">${ago(s.date)}</time></div>`;
-  const img = s => s.image ? `<img src="${esc(s.image)}" alt="" loading="lazy">` : '';
+  const img = s => s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy">` : '';
 
   const lead = s => `<article class="lead"><a href="${esc(s.url)}">${s.image ? img(s).replace('loading="lazy"', 'fetchpriority="high"') : ''}
     ${meta(s)}<h2>${esc(s.title)}</h2><p>${esc(s.summary)}</p></a></article>`;
@@ -397,12 +539,11 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
   (async () => {
     let all;
     try {
-      all = await (await fetch('/news/manifest.json')).json();
+      all = await loadManifest();
     } catch {
       front.innerHTML = '<p class="empty">Stories could not be loaded. Refresh the page to try again.</p>';
       return;
     }
-    all.sort((a, b) => new Date(b.date) - new Date(a.date));
 
     /* Topic page */
     if (activeTopic) {
@@ -439,19 +580,35 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     }
     const brk = all.find(s => s.breaking);
     const [first, ...rest] = all;
+    const shown = new Set();
+    const mark = list => list.forEach(s => shown.add(s.id));
+    const sideItems = rest.slice(0, 4);
+    mark([first, ...sideItems]);
+
     let html = '';
     if (brk) html += `<div class="breaking"><a href="${esc(brk.url)}"><span class="tag-breaking">Breaking</span><span>${esc(brk.title)}</span></a></div>`;
-    html += `<section class="top-grid">${lead(first)}<div class="side">${rest.slice(0, 4).map(item).join('')}</div></section>`;
-    const latest = rest.slice(4, 12);
-    if (latest.length) html += `<section class="block"><h2 class="block-title">Latest</h2><div class="grid">${latest.map(card).join('')}</div></section>`;
+    html += `<section class="top-grid">${lead(first)}<div class="side">${sideItems.map(item).join('')}</div></section>`;
+
+    const latest = all.filter(s => !shown.has(s.id)).slice(0, 8);
+    mark(latest);
+    if (latest.length) {
+      const gridCls = latest.length === 2 ? 'grid grid--2' : latest.length === 3 ? 'grid grid--3' : 'grid';
+      html += `<section class="block"><h2 class="block-title">Latest</h2><div class="${gridCls}">${latest.map(card).join('')}</div></section>`;
+    }
+
     // Most viewed: empty and hidden until view counts arrive
     html += `<section class="block" id="popular-block" hidden><h2 class="block-title"><a href="/topic.html?t=popular">Most viewed</a>
       <a class="more" href="/topic.html?t=popular">More Popular</a></h2><div class="grid"></div></section>`;
+
+    // Topic blocks: avoid duplicating already-displayed stories and hide sparse single-card rows
     TOPICS.filter(t => t !== 'Breaking' && t !== 'Popular').forEach(t => {
       const k = t.toLowerCase();
-      const list = all.filter(s => match(s, k)).slice(0, 4);
-      if (list.length) html += `<section class="block"><h2 class="block-title"><a href="/topic.html?t=${k}">${t}</a>
-        <a class="more" href="/topic.html?t=${k}">More ${t}</a></h2><div class="grid">${list.map(card).join('')}</div></section>`;
+      const fresh = all.filter(s => !shown.has(s.id) && match(s, k)).slice(0, 4);
+      if (fresh.length < 2) return;
+      mark(fresh);
+      const gridCls = fresh.length === 2 ? 'grid grid--2' : fresh.length === 3 ? 'grid grid--3' : 'grid';
+      html += `<section class="block"><h2 class="block-title"><a href="/topic.html?t=${k}">${t}</a>
+        <a class="more" href="/topic.html?t=${k}">More ${t}</a></h2><div class="${gridCls}">${fresh.map(card).join('')}</div></section>`;
     });
    
     front.innerHTML = html;
