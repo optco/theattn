@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 10:56:06 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:58:13 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Avengers: Doomsday Is a Critical Disaster—And a Box Office Record</title>
+      <link>https://theattn.com/news/2026/12/231250.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2026/12/231250.html</guid>
+      <pubDate>Wed, 23 Dec 2026 10:50:00 GMT</pubDate>
+      <description>Critics call it the worst Marvel film ever made. Audiences gave it an 85% score. And it just posted the biggest opening weekend in Hollywood history.</description>
+      <category>Entertainment</category>
+      <enclosure url="https://images.pexels.com/photos/35413764/pexels-photo-35413764.jpeg" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Sam Altman’s $30 Million Compound Has Blast Doors, Its Own Power Grid and a Lot of Questions</title>
       <link>https://theattn.com/news/2026/12/2612221940.html</link>
@@ -267,15 +276,6 @@
       <description>Security forces freed more than 1,200 workers, including Australians and South Africans, after militants stormed the Reko Diq copper-gold project. Eight people were killed. Pakistan blames India for backing the Balochistan Liberation Front, which claimed the attack. India denies it.</description>
       <category>World</category>
       <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/Saindak_Gold_Project.jpg?width=1200" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>A German Gel Helped 99 of 100 Knees Avoid Failure at Five Years—But It Is Not a Replacement for Surgery</title>
-      <link>https://theattn.com/news/2612051028.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2612051028.html</guid>
-      <pubDate>Sat, 05 Dec 2026 08:28:00 GMT</pubDate>
-      <description>A hydrogel made from a patient's own cartilage cells showed a 1% treatment failure rate at five years in a 100-patient Phase 3 trial. Nearly 93% reported meaningful improvement. But the study had no control group, and the treatment is a surgical procedure for specific defects—not a shot that replaces a knee replacement.</description>
-      <category>Science</category><category>Health</category>
-      <enclosure url="https://images.pexels.com/photos/11452184/pexels-photo-11452184.jpeg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
