@@ -13,8 +13,6 @@ const BLOCKED_FILES = new Set([
   '/server.js',
   '/package.json',
   '/package-lock.json',
-  '/build-manifest.mjs',
-  '/month_folders.py',
   '/wrangler.jsonc',
   '/metadata.json',
   '/.env',
@@ -25,7 +23,7 @@ app.disable('x-powered-by');
 
 app.use((req, res, next) => {
   const reqPath = req.path;
-  if (BLOCKED_FILES.has(reqPath) || reqPath.startsWith('/theattn/')) {
+  if (BLOCKED_FILES.has(reqPath) || reqPath.startsWith('/build/')) {
     return res.status(404).send('Not found');
   }
   next();

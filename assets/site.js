@@ -286,17 +286,27 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     fig.appendChild(im);
     anchor.after(fig);
   })();
+  // Extract the canonical 10-digit YYMMDDHHMM story ID from either:
+  //   /news/YYMMDDHHMM.html, /news/YYYY/MM/YYMMDDHHMM.html, or /news/YYYY/MM/DDHHMM.html
+  function storyIdFromPath(pathname) {
+    let m = pathname.match(/(\d{10})(?:\.html)?\/?$/);
+    if (m) return m[1];
+    m = pathname.match(/\/news\/(\d{4})\/(\d{1,2})\/(\d{6})(?:\.html)?\/?$/);
+    if (m) return m[1].slice(2) + m[2].padStart(2, '0') + m[3];
+    return '';
+  }
+
     /* ----- Story view counter (byline) ----- */
   (async () => {
-    const m = location.pathname.match(/(\d{10})(?:\.html)?\/?$/);
+    const id = storyIdFromPath(location.pathname);
     const byline = document.querySelector('article.story .byline');
-    if (!m || !byline || location.hostname === 'localhost') return;
+    if (!id || !byline || location.hostname === 'localhost') return;
     const API = 'https://views.theattn.com';
-    const key = 'viewed:' + m[1];
+    const key = 'viewed:' + id;
     let seen = false;
     try { seen = !!localStorage.getItem(key); } catch {}
     try {
-      const r = await fetch(`${API}/?id=${m[1]}`, { method: seen ? 'GET' : 'POST' });
+      const r = await fetch(`${API}/?id=${id}`, { method: seen ? 'GET' : 'POST' });
       const { views } = await r.json();
       try { localStorage.setItem(key, '1'); } catch {}
       const s = document.createElement('span');
@@ -307,8 +317,7 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
   /* ----- More stories (end of story pages) ----- */
   const story = document.querySelector('article.story');
   if (story) (async () => {
-    const m = location.pathname.match(/(\d{10})\.html$/);
-    const here = m ? m[1] : '';
+    const here = storyIdFromPath(location.pathname);
     const pageTopics = (document.querySelector('meta[name="topic"]')?.content || '')
       .toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
     let all;
