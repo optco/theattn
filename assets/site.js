@@ -154,7 +154,7 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     ['X',         'fa-brands fa-x-twitter',   'https://x.com/theattn'],
     ['Facebook',  'fa-brands fa-facebook-f',  'https://www.facebook.com/theattn'],
     ['Instagram', 'fa-brands fa-instagram',   'https://www.instagram.com/the.attn'],
-       ['TikTok',    'fa-brands fa-tiktok',      'https://www.tiktok.com/@theattn'],
+       ['TikTok',    'fa-brands fa-tiktok',      'https://www.tiktok.com/@the.attn'],
     ['RSS',       'fa-solid fa-rss',          '/news/feed.xml']
   ];
   const ftr = document.getElementById('site-footer');
