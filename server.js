@@ -23,7 +23,7 @@ app.disable('x-powered-by');
 
 app.use((req, res, next) => {
   const reqPath = req.path;
-  if (BLOCKED_FILES.has(reqPath) || reqPath.startsWith('/build/')) {
+  if (BLOCKED_FILES.has(reqPath) || reqPath.startsWith('/build/') || reqPath.startsWith('/scripts/')) {
     return res.status(404).send('Not found');
   }
   next();
