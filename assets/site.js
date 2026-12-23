@@ -115,10 +115,17 @@ if (!document.querySelector('script[data-load]')) {
     rss.href = '/news/feed.xml';
     document.head.appendChild(rss);
   }
-  // Nav + home sections. Core tabs stay directly visible in the header; secondary topics live under "More".
-  const PRIMARY_TOPICS = ['Popular','World','Science','Health','Technology','Lifestyle'];
-  const MORE_TOPICS = ['Space','Travel','History','Entertainment','Sports','Automobile'];
-  const TOPICS = [...PRIMARY_TOPICS, ...MORE_TOPICS];
+  // Nav + home sections:
+  //   Desktop (>1024px): 9 tabs visible; Entertainment/Sports/Automobile in "More"
+  //   Tablet (701-1024px): 6 tabs visible; Space/Travel/History + below in "More"
+  //   Mobile (<=700px): first 5 tabs visible; Lifestyle + below in "More"
+  const MOBILE_TOPICS = ['Popular','World','Science','Health','Technology'];
+  const TABLET_EXTRA = ['Lifestyle'];
+  const DESKTOP_EXTRA = ['Space','Travel','History'];
+  const ALWAYS_MORE = ['Entertainment','Sports','Automobile'];
+  const BAR_TOPICS = [...MOBILE_TOPICS, ...TABLET_EXTRA, ...DESKTOP_EXTRA];
+  const MENU_TOPICS = [...TABLET_EXTRA, ...DESKTOP_EXTRA, ...ALWAYS_MORE];
+  const TOPICS = [...MOBILE_TOPICS, ...TABLET_EXTRA, ...DESKTOP_EXTRA, ...ALWAYS_MORE];
   const params = new URLSearchParams(location.search);
   const activeTopic = (params.get('t') || '').toLowerCase();
 
@@ -146,7 +153,16 @@ if (!document.querySelector('script[data-load]')) {
   };
 
   /* ----- Header ----- */
-const moreActive = MORE_TOPICS.some(t => t.toLowerCase() === activeTopic);
+const inAlwaysMore = ALWAYS_MORE.some(t => t.toLowerCase() === activeTopic);
+const inDesktopExtra = DESKTOP_EXTRA.some(t => t.toLowerCase() === activeTopic);
+const inTabletExtra = TABLET_EXTRA.some(t => t.toLowerCase() === activeTopic);
+const moreClasses = [
+  'nav-more',
+  inAlwaysMore ? 'is-active' : '',
+  inDesktopExtra ? 'is-active-tablet-down' : '',
+  inTabletExtra ? 'is-active-mobile' : ''
+].filter(Boolean).join(' ');
+
 const hdr = document.getElementById('site-header');
 if (hdr) hdr.innerHTML = `
   <div class="datebar"><div class="wrap">
@@ -155,16 +171,18 @@ if (hdr) hdr.innerHTML = `
 </div></div>
   <header class="masthead"><div class="wrap">
     <a class="logo" href="/" aria-label="TheAttn home"><img src="/assets/logo.png" alt="TheAttn" height="34"></a>
-    <nav class="topics" aria-label="Topics">${PRIMARY_TOPICS.map(t => {
+    <nav class="topics" aria-label="Topics">${BAR_TOPICS.map(t => {
       const k = t.toLowerCase();
-      return `<a href="/topic.html?t=${k}" class="${k === activeTopic ? 'is-active' : ''}">${t}</a>`;
+      const vis = TABLET_EXTRA.includes(t) ? ' tab-tablet-up' : DESKTOP_EXTRA.includes(t) ? ' tab-desktop-only' : '';
+      return `<a href="/topic.html?t=${k}" class="${k === activeTopic ? 'is-active' : ''}${vis}">${t}</a>`;
     }).join('')}</nav>
     <div class="header-actions">
-      <details class="nav-more${moreActive ? ' is-active' : ''}">
+      <details class="${moreClasses}">
         <summary>More <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <div class="nav-more-menu" role="menu">${MORE_TOPICS.map(t => {
+        <div class="nav-more-menu" role="menu">${MENU_TOPICS.map(t => {
           const k = t.toLowerCase();
-          return `<a role="menuitem" href="/topic.html?t=${k}" class="${k === activeTopic ? 'is-active' : ''}">${t}</a>`;
+          const vis = TABLET_EXTRA.includes(t) ? ' menu-mobile-only' : DESKTOP_EXTRA.includes(t) ? ' menu-tablet-down' : '';
+          return `<a role="menuitem" href="/topic.html?t=${k}" class="${k === activeTopic ? 'is-active' : ''}${vis}">${t}</a>`;
         }).join('')}</div>
       </details>
       <button type="button" class="search-btn" id="open-search" aria-label="Search stories" title="Search stories (/)">
