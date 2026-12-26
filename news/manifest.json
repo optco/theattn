@@ -1,5 +1,18 @@
 [
   {
+    "id": "2612261820",
+    "url": "/news/2026/12/261820.html",
+    "title": "Musk Says SpaceX Can Train a 3.6 Trillion Parameter Model in 20 Days. Here Is What That Actually Means.",
+    "summary": "The claim rests on 220,000 NVIDIA GB300 GPUs and a custom C/C++ software stack that replaced JAX. If the numbers hold, it changes the economics of frontier AI training and turns computing infrastructure into the real strategic asset.",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+    "topics": [
+      "Technology",
+      "Artificial Intelligence"
+    ],
+    "breaking": false,
+    "date": "2026-12-26T18:20:00+02:00"
+  },
+  {
     "id": "2612240751",
     "url": "/news/2026/12/240751.html",
     "title": "50 Websites That Feel Illegal to Know. Half of Them Actually Might Be.",

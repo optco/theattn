@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 05:59:38 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 16:21:04 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Musk Says SpaceX Can Train a 3.6 Trillion Parameter Model in 20 Days. Here Is What That Actually Means.</title>
+      <link>https://theattn.com/news/2026/12/261820.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2026/12/261820.html</guid>
+      <pubDate>Sat, 26 Dec 2026 16:20:00 GMT</pubDate>
+      <description>The claim rests on 220,000 NVIDIA GB300 GPUs and a custom C/C++ software stack that replaced JAX. If the numbers hold, it changes the economics of frontier AI training and turns computing infrastructure into the real strategic asset.</description>
+      <category>Technology</category><category>Artificial Intelligence</category>
+      <enclosure url="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>50 Websites That Feel Illegal to Know. Half of Them Actually Might Be.</title>
       <link>https://theattn.com/news/2026/12/240751.html</link>
@@ -267,15 +276,6 @@
       <description>Pakistani jets bombed a Taliban intelligence compound in Zaranj, Nimroz province, killing three Afghan security personnel and wounding four. The strike came days after eight people died at the Reko Diq copper-gold mine in Balochistan. Pakistan blames Afghan-based militants; the Taliban denies sheltering them.</description>
       <category>World</category>
       <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/Afghanistan_Nimruz_Province_location.PNG?width=1200" type="image/png" length="0"/>
-    </item>
-    <item>
-      <title>Where Optometrists Really Earn the Most—It’s Not Where You Think</title>
-      <link>https://theattn.com/news/2612062128.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2612062128.html</guid>
-      <pubDate>Sun, 06 Dec 2026 19:28:00 GMT</pubDate>
-      <description>Switzerland and the US pay optometrists the highest salaries on paper. But once taxes and living costs are counted, the US takes the top spot, the UAE jumps to third, and Singapore drops to last. Senior optometrists in South Africa climb into the global top four.</description>
-      <category>World</category><category>Lifestyle</category>
-      <enclosure url="https://images.pexels.com/photos/5752278/pexels-photo-5752278.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
