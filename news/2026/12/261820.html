@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TheAttn">
+<meta property="og:url" content="https://theattn.com/news/2026/12/2612261430.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="TheAttn" href="/news/feed.xml">
+<meta charset="utf-8">
+<title>Musk Says SpaceX Can Train a 3.6 Trillion Parameter Model in 20 Days. Here Is What That Actually Means.</title>
+<meta name="description" content="The claim rests on 220,000 NVIDIA GB300 GPUs and a custom C/C++ software stack that replaced JAX. If the numbers hold, it changes the economics of frontier AI training and turns computing infrastructure into the real strategic asset.">
+<meta property="og:title" content="Musk Says SpaceX Can Train a 3.6 Trillion Parameter Model in 20 Days. Here Is What That Actually Means.">
+<meta property="og:description" content="220,000 NVIDIA GB300 GPUs, a custom C/C++ stack, and a 3.6 trillion parameter looped model. The numbers are striking, and unverified.">
+<meta name="topic" content="Technology, Artificial Intelligence">
+<meta name="breaking" content="false">
+<link rel="canonical" href="https://theattn.com/news/2026/12/2612261430.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+  <article class="story">
+    <p class="tag">Technology</p>
+    <h1>Musk Says SpaceX Can Train a 3.6 Trillion Parameter Model in 20 Days. Here Is What That Actually Means.</h1>
+    <p class="dek">The claim rests on 220,000 NVIDIA GB300 GPUs and a custom C/C++ software stack that replaced JAX. If the numbers hold, it changes the economics of frontier AI training and turns computing infrastructure into the real strategic asset.</p>
+    <p class="byline"><time datetime="2026-12-26T14:30">December 26, 2026, 2:30 PM</time></p>
+
+    <figure>
+      <img data-og src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Close-up of a circuit board and computing hardware, representing the physical infrastructure behind large-scale AI training." onerror="this.closest('figure').hidden=true">
+      <figcaption data-credit>Photo credit: Unsplash</figcaption>
+    </figure>
+
+    <div class="story-body">
+      <p>Elon Musk used the days after Christmas to make one of his most specific technical claims yet about the race to build frontier artificial intelligence. In posts on X on December 24 and 25, he said SpaceX now needs roughly 20 days to train a 3.6 trillion parameter model on 220,000 NVIDIA GB300 GPUs, a workload he estimated would have taken more than six months on the company's previous software stack. The claim is striking not because of the parameter count, which is large but not unprecedented, but because of what it says about where the bottleneck in AI has moved: away from chips and toward the software and infrastructure that coordinate them.</p>
+
+      <p>The headline number is the hardware. Musk says SpaceX is using about 220,000 NVIDIA GB300 chips, the Blackwell Ultra generation of data center GPUs that NVIDIA began shipping in volume in 2025. Each GB300 NVL72 rack combines 72 Blackwell Ultra GPUs with 36 Grace CPUs, and the racks are liquid cooled and designed to operate as a single massive GPU domain. At 220,000 chips, the cluster is one of the largest single AI training fleets in the world. For context, the entire United States installed base of advanced AI accelerators is measured in the millions, but a single training run that can coordinate 220,000 GPUs is still a rare and expensive thing to assemble.</p>
+
+      <p>The second number is the model. The 3.6 trillion parameter system is not a conventional transformer. Musk describes it as a looped model with k=2, meaning the same set of transformer layers is executed twice per forward pass. A standard transformer gives every layer its own weights. A looped transformer reuses the same weights repeatedly, refining the representation each time the data passes through. The practical effect is that the model gains effective computational depth without a proportional increase in parameter count. Musk says the training run targets roughly 130 trillion tokens, which is an enormous training horizon by current standards and explains why the compute bill is so large.</p>
+
+      <p>The third number is where the claim gets interesting. Musk attributes the roughly 20 day training time to a custom C/C++ software stack that replaced the company's earlier JAX-based system. He says the old JAX stack could not scale beyond about 45,000 GPUs and would have taken more than six months to complete the same workload. The new stack supports nearly five times as many GPUs, and the projected reduction in elapsed time is more than ninefold. That comparison is not a clean measure of software efficiency, because it combines a much larger hardware allocation with a rewrite of the software that manages it. It does not establish how much faster the C/C++ implementation would be on identical hardware at identical scale. But it does illustrate a real phenomenon: at very large cluster sizes, the software layer that schedules communication, manages memory, and keeps thousands of accelerators busy becomes as important as the accelerators themselves.</p>
+
+      <p>The timing also matters. Musk said the 3.6 trillion parameter run began on December 24, which puts projected completion around mid January 2027 if the estimate holds. Separately, he said Grok 4.8 will use a 1.8 trillion parameter looped model rather than a 1.7 trillion parameter unlooped version that had been planned, and that the 1.8 trillion model is already in reinforcement learning with a beta targeted shortly after Christmas. The 3.6 trillion model, according to Musk, is too large to serve efficiently for everyday inference and is intended instead as a teacher and evaluator for smaller models. That is a notable admission: the biggest model is not necessarily the one users talk to. It is the one that trains and grades the others.</p>
+
+      <p>The infrastructure behind the claim is equally important and less discussed. SpaceX and xAI have been building out the Colossus supercomputer complex in Memphis, Tennessee. Colossus 2 has been described in company filings and reporting as a multi gigawatt campus with hundreds of thousands of GB200 and GB300 GPUs, and additional campuses are planned. Deutsche Bank estimated in November 2026 that SpaceX AI compute could reach about 2.7 gigawatts by the end of the year. A training run on 220,000 GB300 chips is not a stunt. It is a snapshot of a compute buildout that is measured in gigawatts and billions of dollars, and it only makes sense if the company expects to run many such jobs back to back.</p>
+
+      <p>What remains unverified is the performance. Musk's figures come from his posts, and SpaceX has not published independently reproducible benchmarks or final model evaluation results for the run. The 20 day figure is a projection, not a completed result. The comparison to JAX is a comparison between two different configurations, not a controlled benchmark. None of that makes the claim false. It makes it a claim, and the burden of proof sits with the company. Independent analysts have noted that Grok models still trail the leading systems from OpenAI and Anthropic on standard intelligence benchmarks, which is why the efficiency argument matters: faster iteration is a way to close a capability gap, not a substitute for closing it.</p>
+
+      <p>The business lesson is the part that will outlast the specific numbers. The AI race is no longer only about who can build the smartest chatbot. It is about who can train the next model faster, cheaper, and more often. That requires GPU supply, data center power, cooling, high speed networking, and a software stack tuned to the hardware underneath it. Musk is building an ecosystem in which each layer reinforces the others: chips, clusters, training software, models, and the products those models feed. The claim that a 3.6 trillion parameter model can be trained in 20 days is impressive. The more durable fact is that the company now controls enough of the stack to attempt it at all.</p>
+    </div>
+  </article>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>
