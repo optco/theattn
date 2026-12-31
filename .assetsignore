@@ -1,0 +1,19 @@
+# Internal, server, and repo files excluded from Cloudflare Workers static asset uploads
+node_modules
+.git
+.github
+.gitignore
+.assetsignore
+.env
+.env.*
+server.js
+package.json
+package-lock.json
+wrangler.jsonc
+metadata.json
+README.md
+CNAME
+scripts
+build
+news/temp.html
+news/**/hold.html

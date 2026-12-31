@@ -361,7 +361,17 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
         await navigator.clipboard.writeText(pageUrl);
         icon.className = 'fa-solid fa-check';
       } catch {
-        prompt('Copy this link:', pageUrl);
+        const ta = document.createElement('textarea');
+        ta.value = pageUrl;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
+        ta.remove();
+        icon.className = copied ? 'fa-solid fa-check' : 'fa-solid fa-xmark';
       }
       setTimeout(() => { icon.className = 'fa-solid fa-link'; }, 2000);
     });
@@ -534,21 +544,54 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
   const match = (s, t) => t === 'breaking' ? s.breaking : topicsOf(s).some(x => x.toLowerCase() === t);
 
   // Ranks recent stories by views. Checks only the newest `pool` stories (and optionally the last `days` days).
-  // Results are cached for 10 minutes per browser session.
+  // Caches individual story view counts and ranked results for 10 minutes per browser session,
+  // and caps concurrent requests so page loads don't burst 40–60 simultaneous fetches.
+  const VIEW_CACHE_KEY = 'views-cache:v1';
+  const VIEW_TTL = 6e5;
+  const readViewCache = () => {
+    try {
+      const raw = JSON.parse(sessionStorage.getItem(VIEW_CACHE_KEY) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch { return {}; }
+  };
+  const writeViewCache = cache => {
+    try { sessionStorage.setItem(VIEW_CACHE_KEY, JSON.stringify(cache)); } catch {}
+  };
+  const fetchWithConcurrency = async (items, worker, max = 6) => {
+    const out = new Array(items.length);
+    let idx = 0;
+    const run = async () => {
+      while (idx < items.length) {
+        const i = idx++;
+        out[i] = await worker(items[i]);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(max, items.length) }, run));
+    return out;
+  };
   const mostViewed = async (all, limit = 8, pool = 40, days = 0) => {
     let cands = all.slice(0, pool);
     if (days) cands = cands.filter(s => Date.now() - new Date(s.date) < days * 864e5);
     const ck = `top:${limit}:${pool}:${days}`;
     try {
       const c = JSON.parse(sessionStorage.getItem(ck) || 'null');
-      if (c && Date.now() - c.t < 6e5) return c.ids.map(id => all.find(s => s.id === id)).filter(Boolean);
+      if (c && Date.now() - c.t < VIEW_TTL) return c.ids.map(id => all.find(s => s.id === id)).filter(Boolean);
     } catch {}
-    const withViews = await Promise.all(cands.map(async s => {
+    const cache = readViewCache();
+    const now = Date.now();
+    let dirty = false;
+    const withViews = await fetchWithConcurrency(cands, async s => {
+      const hit = cache[s.id];
+      if (hit && now - hit.t < VIEW_TTL) return { s, v: hit.v };
       try {
         const r = await fetch(`https://views.theattn.com/?id=${s.id}`);
-        return { s, v: (await r.json()).views || 0 };
-      } catch { return { s, v: 0 }; }
-    }));
+        const v = (await r.json()).views || 0;
+        cache[s.id] = { v, t: Date.now() };
+        dirty = true;
+        return { s, v };
+      } catch { return { s, v: hit ? hit.v : 0 }; }
+    }, 6);
+    if (dirty) writeViewCache(cache);
     const top = withViews.sort((a, b) => b.v - a.v).slice(0, limit).map(x => x.s);
     try { sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), ids: top.map(s => s.id) })); } catch {}
     return top;
@@ -649,13 +692,15 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
       }
     }
 
-    // Fill Most viewed (last 14 days; change 14 to 7, 30, or 0 for all-time)
-    mostViewed(all, 4, 40, 14).then(list => {
+    // Fill Most viewed after initial paint so view requests don't compete with above-the-fold media
+    const loadPopular = () => mostViewed(all, 4, 40, 14).then(list => {
       const blk = document.getElementById('popular-block');
       if (!blk || !list.length) return;
       blk.querySelector('.grid').innerHTML = list.map(card).join('');
       blk.hidden = false;
     });
+    if ('requestIdleCallback' in window) requestIdleCallback(loadPopular, { timeout: 1500 });
+    else setTimeout(loadPopular, 250);
 
     /* Particle News widget in the top-right column */
    const side = front.querySelector('.top-grid .side');

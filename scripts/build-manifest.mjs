@@ -91,3 +91,18 @@ const feed = `<?xml version="1.0" encoding="UTF-8"?>
 
 fs.writeFileSync(`${DIR}/feed.xml`, feed);
 console.log('feed.xml written');
+
+// ---- Sitemap ----
+const sitemapUrls = [
+  { loc: `${SITE}/`, lastmod: stories[0]?.date.slice(0, 10) || '' },
+  { loc: `${SITE}/topic.html`, lastmod: stories[0]?.date.slice(0, 10) || '' },
+  { loc: `${SITE}/disclaimer.html`, lastmod: '' },
+  ...stories.map(s => ({ loc: `${SITE}${s.url}`, lastmod: s.date.slice(0, 10) }))
+];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.map(u => `  <url><loc>${x(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n')}
+</urlset>
+`;
+fs.writeFileSync('sitemap.xml', sitemap);
+console.log(`sitemap.xml written with ${sitemapUrls.length} URLs`);

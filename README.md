@@ -113,7 +113,7 @@ Each story should include the expected title and metadata:
 Then rebuild the manifest:
 
 ```bash
-node build-manifest.mjs
+node scripts/build-manifest.mjs
 ```
 
 This creates `news/manifest.json` from all files matching `^\d{10}\.html$`.

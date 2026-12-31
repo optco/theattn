@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /news/temp.html
+
+Sitemap: https://theattn.com/sitemap.xml
