@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 06:56:02 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 20:59:53 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GLP-1 drugs flip a gene “switch” in insulin-making cells</title>
+      <link>https://theattn.com/news/2026/12/312258.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2026/12/312258.html</guid>
+      <pubDate>Thu, 31 Dec 2026 20:58:00 GMT</pubDate>
+      <description>Salk Institute researchers have traced how long-acting GLP-1 drugs reprogram pancreatic beta cells, in experiments on cell lines and mice.</description>
+      <category>Health</category><category>Science</category>
+      <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/Mouse_pancreatic_islet.jpg" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Canada Just Made Its Rural Visa Route Permanent. No CRS Score, Any Skill Level, One Condition.</title>
       <link>https://theattn.com/news/2026/12/290850.html</link>
@@ -267,15 +276,6 @@
       <description>Vevo, the company that brought official music videos to YouTube, will wind down operations by March 2027. Its videos have been viewed over 250 billion times. Universal Music and Sony Music will take over sales and video operations, and artists’ videos will stay on YouTube.</description>
       <category>Entertainment</category><category>Technology</category>
       <enclosure url="https://images.pexels.com/photos/41572895/pexels-photo-41572895.jpeg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Judge Orders US to Process 38,000 Visas Blocked by 75-Country Ban</title>
-      <link>https://theattn.com/news/2612101126.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2612101126.html</guid>
-      <pubDate>Thu, 10 Dec 2026 09:26:00 GMT</pubDate>
-      <description>A federal judge has given the State Department until March 19, 2027, to resolve nearly 38,000 immigrant visa applications held up by the Trump administration's 75-country visa pause. The judge found the government was doing the 'bare minimum' to comply with her earlier ruling.</description>
-      <category>World</category>
-      <enclosure url="https://images.pexels.com/photos/39356223/pexels-photo-39356223.jpeg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
