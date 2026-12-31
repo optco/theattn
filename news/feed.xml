@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 21:24:28 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 21:32:16 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Seven tech firms have lost over $300 billion as AI shakes their business</title>
+      <link>https://theattn.com/news/2026/12/312329.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2026/12/312329.html</guid>
+      <pubDate>Thu, 31 Dec 2026 21:29:00 GMT</pubDate>
+      <description>Adobe, Fiverr, Chegg and others have shed huge chunks of market value since their peaks. Each is now trying a new way to stay in the game.</description>
+      <category>Technology</category>
+      
+    </item>
     <item>
       <title>GLP-1 drugs flip a gene “switch” in insulin-making cells</title>
       <link>https://theattn.com/news/2026/12/312258.html</link>
@@ -267,15 +276,6 @@
       <description>Astronomers Indranil Banik and Vasileios Kalaitzidis say 20 years of data on ripples from the early universe fit much better if the Milky Way sits near the center of a void 2 billion light-years across. If real, it would explain why the universe seems to expand faster nearby than it should.</description>
       <category>Science</category><category>Space</category>
       <enclosure url="https://images.pexels.com/photos/7387475/pexels-photo-7387475.jpeg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Vevo, the Music Video Pioneer, Is Shutting Down After 17 Years</title>
-      <link>https://theattn.com/news/2612101137.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2612101137.html</guid>
-      <pubDate>Thu, 10 Dec 2026 09:37:00 GMT</pubDate>
-      <description>Vevo, the company that brought official music videos to YouTube, will wind down operations by March 2027. Its videos have been viewed over 250 billion times. Universal Music and Sony Music will take over sales and video operations, and artists’ videos will stay on YouTube.</description>
-      <category>Entertainment</category><category>Technology</category>
-      <enclosure url="https://images.pexels.com/photos/41572895/pexels-photo-41572895.jpeg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
