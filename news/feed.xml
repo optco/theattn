@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 14:18:59 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:06:21 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Scientists Watched Immune Cells Eat Live Melanoma Cells. The Attack Did Not Need T Cells.</title>
+      <link>https://theattn.com/news/2027/01/011805.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2027/01/011805.html</guid>
+      <pubDate>Fri, 01 Jan 2027 16:05:00 GMT</pubDate>
+      <description>Garvan Institute researchers captured macrophages engulfing live melanoma cells in real time. The attack happens independently of T cells and B cells, a finding that could open a new route for treating Australia's deadliest skin cancer.</description>
+      <category>Health</category><category>Science</category>
+      <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Macs_killing_cancer_cell.jpg/1200px-Macs_killing_cancer_cell.jpg" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>10 Medical Breakthroughs of 2026: From a Pancreatic Cancer Pill to Cell Rejuvenation</title>
       <link>https://theattn.com/news/2027/01/011612.html</link>
@@ -267,15 +276,6 @@
       <description>The test, called Galleri, is for adults 50 and older who are not suspected of having cancer. It costs $799 out of pocket. In trials, it caught about 35% of cancers, and experts say it should add to standard screenings, not replace them.</description>
       <category>Science</category><category>Health</category>
       <enclosure url="https://images.pexels.com/photos/6629402/pexels-photo-6629402.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>AI Claims It Cracked the Indus Script. Experts Say Not So Fast.</title>
-      <link>https://theattn.com/news/2026/12/160800.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2026/12/160800.html</guid>
-      <pubDate>Wed, 16 Dec 2026 06:00:00 GMT</pubDate>
-      <description>An independent data scientist says he used Claude to read nearly two-thirds of the Indus script's inscriptions. The claim went viral, but a simple test—swapping Tamil for Japanese—produced readings too. Scholars say the method is too flexible to prove a decipherment.</description>
-      <category>Science</category><category>History</category>
-      <enclosure url="https://images.pexels.com/photos/12563778/pexels-photo-12563778.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
