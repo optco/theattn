@@ -36,10 +36,7 @@ app.use(express.static(__dirname, {
 }));
 
 app.use((req, res) => {
-  if (req.path === '/' || !path.extname(req.path)) {
-    return res.sendFile(path.join(__dirname, 'index.html'));
-  }
-  return res.status(404).send('Not found');
+  return res.status(404).sendFile(path.join(__dirname, '404.html'));
 });
 
 app.listen(PORT, HOST, () => {

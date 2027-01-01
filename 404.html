@@ -3,12 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<title>Page Not Found | TheAttn</title>
+<meta name="description" content="This page could not be found on TheAttn.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0; url=/">
-<title>Redirecting | TheAttn</title>
-<script>location.replace('/');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 </head>
-<body style="margin:0;padding:48px 20px;font-family:system-ui,-apple-system,sans-serif;text-align:center;color:#121212">
-  <p>That page could not be found. Opening <a href="/" style="color:#c8102e;font-weight:700">TheAttn home page</a>&hellip;</p>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+  <section class="story" style="text-align:center;padding:64px 0 72px">
+    <p class="tag">404</p>
+    <h1>Page not found</h1>
+    <p class="dek" style="max-width:480px;margin:0 auto 28px">That story may have moved or the link may be out of date. Head back to the front page or search for it below.</p>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+      <a class="more-btn" href="/" style="margin:0">Go to home page</a>
+      <button type="button" class="more-btn" style="margin:0;background:transparent;color:var(--ink);border:1px solid var(--ink)" onclick="document.getElementById('open-search')?.click()">Search stories</button>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
 </body>
 </html>
