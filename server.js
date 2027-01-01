@@ -15,9 +15,6 @@ const BLOCKED_FILES = new Set([
   '/package-lock.json',
   '/wrangler.jsonc',
   '/metadata.json',
-  '/README.md',
-  '/news/temp.html',
-  '/.assetsignore',
   '/.env',
   '/.env.example'
 ]);
@@ -27,7 +24,7 @@ app.disable('x-powered-by');
 app.use((req, res, next) => {
   const reqPath = req.path;
   if (BLOCKED_FILES.has(reqPath) || reqPath.startsWith('/build/') || reqPath.startsWith('/scripts/')) {
-    return res.status(404).sendFile(path.join(__dirname, '404.html'));
+    return res.status(404).send('Not found');
   }
   next();
 });
@@ -39,13 +36,7 @@ app.use(express.static(__dirname, {
 }));
 
 app.use((req, res) => {
-  if (req.path === '/') {
-    return res.sendFile(path.join(__dirname, 'index.html'));
-  }
-  if (!path.extname(req.path) || req.path.endsWith('.html')) {
-    return res.status(404).sendFile(path.join(__dirname, '404.html'));
-  }
-  return res.status(404).send('Not found');
+  return res.status(404).sendFile(path.join(__dirname, '404.html'));
 });
 
 app.listen(PORT, HOST, () => {
