@@ -130,7 +130,7 @@ if (!document.querySelector('script[data-load]')) {
   const params = new URLSearchParams(location.search);
   const activeTopic = (params.get('t') || '').toLowerCase();
 
-  // Subdomain auto-translation (e.g. urdu.theattn.com, hindi.theattn.com, arabic.theattn.com, chinese.theattn.com)
+  // Subdomain auto-translation (e.g. ur.theattn.com, hi.theattn.com, ar.theattn.com, zh.theattn.com)
   const TRANSLATE_LANGS = [
     ['en', 'English'],
     ['ur', 'اردو'],
@@ -323,10 +323,10 @@ const moreClasses = [
 const pathQs = esc(location.pathname + location.search);
 const editions = [
   ['en',    'English', `https://theattn.com${pathQs}`],
-  ['ur',    'اردو',    `https://urdu.theattn.com${pathQs}`],
-  ['hi',    'हिन्दी',   `https://hindi.theattn.com${pathQs}`],
-  ['ar',    'العربية', `https://arabic.theattn.com${pathQs}`],
-  ['zh-CN', '中文',    `https://chinese.theattn.com${pathQs}`]
+  ['ur',    'اردو',    `https://ur.theattn.com${pathQs}`],
+  ['hi',    'हिन्दी',   `https://hi.theattn.com${pathQs}`],
+  ['ar',    'العربية', `https://ar.theattn.com${pathQs}`],
+  ['zh-CN', '中文',    `https://zh.theattn.com${pathQs}`]
 ].filter(([code]) => code !== (subdomainLang || 'en'));
 const editionLinks = editions.map(([, label, href]) => `<a href="${href}">${label}</a>`).join(' | ');
 
