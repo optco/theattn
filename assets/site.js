@@ -73,7 +73,8 @@ function topicsOf(s) {
     const slotId = String(ADS_CONFIG.slots[slotKey] || '').trim();
     if (!slotId) return null;
     const wrap = document.createElement('aside');
-    wrap.className = `ad-slot${opts.className ? ' ' + opts.className : ''}`;
+    wrap.className = `ad-slot notranslate${opts.className ? ' ' + opts.className : ''}`;
+    wrap.setAttribute('translate', 'no');
     wrap.setAttribute('aria-label', 'Advertisement');
     const ins = document.createElement('ins');
     ins.className = 'adsbygoogle';
@@ -375,6 +376,132 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
       }
       setTimeout(() => { icon.className = 'fa-solid fa-link'; }, 2000);
     });
+
+    /* ----- Story-only Google Translate (Urdu, Hindi, Arabic) ----- */
+    const storyEl = bylineEl.closest('article.story');
+    const isNewsStory = /^\/news\//.test(location.pathname) && !!storyEl?.querySelector('.story-body');
+    if (isNewsStory) {
+      const LANGS = [
+        ['en', 'English'],
+        ['ur', 'اردو (Urdu)'],
+        ['hi', 'हिन्दी (Hindi)'],
+        ['ar', 'العربية (Arabic)']
+      ];
+      const RTL_LANGS = new Set(['ur', 'ar']);
+      const markNoTranslate = el => {
+        if (!el) return;
+        el.classList.add('notranslate');
+        el.setAttribute('translate', 'no');
+      };
+      // Protect everything outside the story headline, dek, and body from translation
+      const protectChrome = () => {
+        [
+          '#site-header', '#site-footer', '.search-overlay', '.share',
+          '.byline', 'article.story > .tags', 'article.story > .tag',
+          'article.story figure', 'article.story figcaption',
+          '.more-stories', '.ad-slot', '.translate-wrap'
+        ].forEach(sel => document.querySelectorAll(sel).forEach(markNoTranslate));
+      };
+      protectChrome();
+
+      const tWrap = document.createElement('label');
+      tWrap.className = 'translate-wrap notranslate';
+      tWrap.setAttribute('translate', 'no');
+      tWrap.innerHTML = `<i class="fa-solid fa-language" aria-hidden="true"></i>
+        <select id="story-translate" aria-label="Translate story">
+          ${LANGS.map(([code, label]) => `<option value="${code}">${label}</option>`).join('')}
+        </select>`;
+      bar.appendChild(tWrap);
+
+      const tSelect = tWrap.querySelector('#story-translate');
+      const gtHolder = document.createElement('div');
+      gtHolder.id = 'google_translate_element';
+      markNoTranslate(gtHolder);
+      gtHolder.hidden = true;
+      document.body.appendChild(gtHolder);
+
+      const setGoogTransCookie = lang => {
+        const exp = lang === 'en' ? '; expires=Thu, 01 Jan 1970 00:00:00 GMT' : '';
+        const val = lang === 'en' ? '' : `/en/${lang}`;
+        document.cookie = `googtrans=${val}; path=/${exp}`;
+        const parts = location.hostname.split('.');
+        if (parts.length >= 2 && location.hostname !== 'localhost') {
+          const root = '.' + parts.slice(-2).join('.');
+          document.cookie = `googtrans=${val}; path=/; domain=${root}${exp}`;
+        }
+      };
+      const readSavedLang = () => {
+        const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]+\/([a-z]{2})/i);
+        return m && LANGS.some(([c]) => c === m[1]) ? m[1] : 'en';
+      };
+
+      let gtLoading = false;
+      let gtReady = false;
+      let pendingLang = null;
+      let appliedTranslation = false;
+
+      const applyComboLang = lang => {
+        const combo = document.querySelector('#google_translate_element select.goog-te-combo');
+        if (!combo) return false;
+        protectChrome();
+        combo.value = lang;
+        combo.dispatchEvent(new Event('change'));
+        storyEl.classList.toggle('is-rtl', RTL_LANGS.has(lang));
+        appliedTranslation = lang !== 'en';
+        return true;
+      };
+
+      const waitAndApply = (lang, tries = 0) => {
+        if (applyComboLang(lang)) return;
+        if (tries < 40) setTimeout(() => waitAndApply(lang, tries + 1), 150);
+      };
+
+      const loadGoogleTranslate = lang => {
+        pendingLang = lang;
+        if (gtReady) {
+          waitAndApply(lang);
+          return;
+        }
+        if (gtLoading) return;
+        gtLoading = true;
+        window.__theattnTranslateInit = () => {
+          gtReady = true;
+          try {
+            new window.google.translate.TranslateElement({
+              pageLanguage: 'en',
+              includedLanguages: 'ur,hi,ar',
+              autoDisplay: false
+            }, 'google_translate_element');
+          } catch {}
+          if (pendingLang && pendingLang !== 'en') waitAndApply(pendingLang);
+        };
+        const gs = document.createElement('script');
+        gs.src = 'https://translate.google.com/translate_a/element.js?cb=__theattnTranslateInit';
+        gs.async = true;
+        document.head.appendChild(gs);
+      };
+
+      tSelect.addEventListener('change', () => {
+        const lang = tSelect.value;
+        if (lang === 'en') {
+          setGoogTransCookie('en');
+          storyEl.classList.remove('is-rtl');
+          if (appliedTranslation || readSavedLang() !== 'en') location.reload();
+          return;
+        }
+        setGoogTransCookie(lang);
+        storyEl.classList.toggle('is-rtl', RTL_LANGS.has(lang));
+        loadGoogleTranslate(lang);
+      });
+
+      const saved = readSavedLang();
+      if (saved !== 'en') {
+        tSelect.value = saved;
+        appliedTranslation = true;
+        storyEl.classList.toggle('is-rtl', RTL_LANGS.has(saved));
+        loadGoogleTranslate(saved);
+      }
+    }
   }
   /* ----- Story page: fill <img data-og> and photo credit from og:image ----- */
 (() => {
@@ -498,7 +625,8 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     const picks = [...same, ...others.filter(s => !same.includes(s))].slice(0, 6);
     if (!picks.length) return;
     const sec = document.createElement('section');
-    sec.className = 'more-stories';
+    sec.className = 'more-stories notranslate';
+    sec.setAttribute('translate', 'no');
     sec.innerHTML = `<h2 class="block-title">More stories</h2><div class="mini-grid">${picks.map(s =>
       `<article class="mini${s.image ? '' : ' no-img'}"><a href="${esc(s.url)}">${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy">` : ''}
         <div>${pills(s)}<h3>${esc(s.title)}</h3><time datetime="${esc(s.date)}">${ago(s.date)}</time></div></a></article>`).join('')}</div>`;

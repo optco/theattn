@@ -179,7 +179,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 .share span{font:700 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#666;margin-right:4px}
 .share a,.share button{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;font-size:16px;border:1px solid #d6d6d6;border-radius:50%;background:#fff;color:#111;text-decoration:none;cursor:pointer}
 .share a:hover,.share button:hover{background:#111;border-color:#111;color:#fff}
-@media print{.share{display:none}}
+.translate-wrap{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:0 10px 0 12px;height:38px;border:1px solid #d6d6d6;border-radius:999px;background:#fff;color:var(--ink);font:600 .8125rem/1 var(--sans)}
+.translate-wrap i{font-size:1rem;color:var(--red)}
+.translate-wrap select{border:0;outline:0;background:transparent;color:var(--ink);font:600 .8125rem/1.2 var(--sans);cursor:pointer;padding:2px 2px 2px 0}
+.translate-wrap:focus-within{border-color:var(--ink)}
+@media (max-width:600px){.translate-wrap{margin-left:0}}
+/* Keep Google Translate scoped visually without pushing down the sticky masthead */
+body{top:0 !important}
+.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.goog-te-gadget{display:none !important}
+.goog-text-highlight{background:none !important;box-shadow:none !important}
+/* Right-to-left typography for Urdu and Arabic translations */
+article.story.is-rtl h1,article.story.is-rtl .dek,article.story.is-rtl .story-body{direction:rtl;text-align:right;line-height:1.85}
+article.story.is-rtl .story-body blockquote{border-left:0;border-right:4px solid var(--red);padding-left:0;padding-right:20px}
+article.story.is-rtl .story-body ul,article.story.is-rtl .story-body ol{padding-left:0;padding-right:1.4em}
+article.story.is-rtl .story-body th,article.story.is-rtl .story-body td{text-align:right}
+@media print{.share,.translate-wrap{display:none}}
 /* ---------- More stories (end of story page) ---------- */
 .more-stories{max-width:720px;margin:0 auto;padding-top:10px;border-top:4px solid var(--ink)}
 .mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
