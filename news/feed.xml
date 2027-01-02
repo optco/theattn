@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 02 Jan 2027 10:01:46 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 11:26:30 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Dubai Skies Disrupted: Missile Threat Grounds Flights on Peak Travel Weekend</title>
+      <link>https://theattn.com/news/2027/01/021325.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2027/01/021325.html</guid>
+      <pubDate>Sat, 02 Jan 2027 11:25:00 GMT</pubDate>
+      <description>Flights are delayed and cancelled at both Dubai airports after the UAE partly closed its airspace. Emirates lists 44 cancelled return flights, including Johannesburg and Cape Town.</description>
+      <category>World</category><category>Travel</category>
+      <enclosure url="https://commons.wikimedia.org/wiki/Special:FilePath/Emirates_Boeing_777_fleet_at_Dubai_International_Airport_Wedelstaedt.jpg?width=1200" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>US and Israel Hit Iran Again as Missiles Fly and Khamenei's Fate Hangs</title>
       <link>https://theattn.com/news/2027/01/020955.html</link>
@@ -267,15 +276,6 @@
       <description>Temple University researchers used a two-part CRISPR edit to remove HIV from human immune cells and switch off a gene the virus needs to build its outer coat. The combination blocked infectious virus in lab cells. In mice, a similar double edit with HIV drugs cleared the virus in 58% of animals.</description>
       <category>Science</category><category>Health</category>
       <enclosure url="https://images.pexels.com/photos/2280571/pexels-photo-2280571.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>2026: The Year AI Stopped Chatting and Started Working</title>
-      <link>https://theattn.com/news/2026/12/170000.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2026/12/170000.html</guid>
-      <pubDate>Wed, 16 Dec 2026 22:00:00 GMT</pubDate>
-      <description>From agentic coding tools to a narrowing US-China race, 2026 was the year AI became a coworker. Nvidia bought Hugging Face for $13 billion, AMD bought World Labs for $8.2 billion, and Claude Code changed how software is built. But deepfake lawsuits, job losses for young workers and a looming energy bill cast a long shadow.</description>
-      <category>Technology</category><category>Science</category>
-      <enclosure url="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
