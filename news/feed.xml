@@ -5,8 +5,17 @@
     <link>https://theattn.com/</link>
     <description>Science, space and technology news from TheAttn.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 16:09:24 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 06:34:40 GMT</lastBuildDate>
     <atom:link href="https://theattn.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The War With Iran Is Back. Trump Says There Is No Time Limit.</title>
+      <link>https://theattn.com/news/2027/01/020834.html</link>
+      <guid isPermaLink="true">https://theattn.com/news/2027/01/020834.html</guid>
+      <pubDate>Sat, 02 Jan 2027 06:34:00 GMT</pubDate>
+      <description>The US and Israel launched a new wave of strikes across Iran early on January 2, 2027. Iran fired ballistic missiles at Israel and US bases in the Gulf. At least 14 people were killed in Iran, and the fate of the Supreme Leader is unclear.</description>
+      <category>World</category><category>Breaking</category>
+      <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Iran_launches_ballistic_missiles_towards_Israel_%28cropped%29.jpg/1200px-Iran_launches_ballistic_missiles_towards_Israel_%28cropped%29.jpg" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Scientists Watched Immune Cells Eat Live Melanoma Cells. The Attack Did Not Need T Cells.</title>
       <link>https://theattn.com/news/2027/01/011805.html</link>
@@ -267,15 +276,6 @@
       <description>In a 12-week study of adults aged 45 to 65, daily creatine monohydrate added about 2.4 pounds of lean tissue and improved strength—even for those who did not exercise. Researchers say it could help protect against age-related muscle loss.</description>
       <category>Science</category><category>Health</category>
       <enclosure url="https://images.pexels.com/photos/5067749/pexels-photo-5067749.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>FDA Approves First Blood Test That Screens for 100 Cancers—What It Costs and What It Can’t Do</title>
-      <link>https://theattn.com/news/2026/12/161110.html</link>
-      <guid isPermaLink="true">https://theattn.com/news/2026/12/161110.html</guid>
-      <pubDate>Wed, 16 Dec 2026 09:10:00 GMT</pubDate>
-      <description>The test, called Galleri, is for adults 50 and older who are not suspected of having cancer. It costs $799 out of pocket. In trials, it caught about 35% of cancers, and experts say it should add to standard screenings, not replace them.</description>
-      <category>Science</category><category>Health</category>
-      <enclosure url="https://images.pexels.com/photos/6629402/pexels-photo-6629402.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
