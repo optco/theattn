@@ -23,7 +23,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 }
 /* ---------- Header ---------- */
 .datebar{background:var(--soft);border-bottom:1px solid var(--rule);font-size:.8125rem;color:var(--muted)}
-.datebar .wrap{padding-top:6px;padding-bottom:6px}
+.datebar .wrap{padding-top:6px;padding-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.datebar-editions{white-space:nowrap;color:var(--muted)}
+.datebar-editions a{color:var(--ink);font-weight:600}
+.datebar-editions a:hover{color:var(--red);text-decoration:underline;text-underline-offset:2px}
 .masthead{background:var(--bar);color:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--red)}
 .masthead .wrap{display:flex;align-items:center;gap:16px}
 .logo{display:flex;align-items:center;padding:12px 0;flex:0 0 auto}

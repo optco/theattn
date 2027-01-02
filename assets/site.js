@@ -312,11 +312,21 @@ const moreClasses = [
   inTabletExtra ? 'is-active-mobile' : ''
 ].filter(Boolean).join(' ');
 
+const pathQs = esc(location.pathname + location.search);
+const editions = [
+  ['en', 'English', `https://theattn.com${pathQs}`],
+  ['ur', 'Urdu',    `https://urdu.theattn.com${pathQs}`],
+  ['hi', 'Hindi',   `https://hindi.theattn.com${pathQs}`],
+  ['ar', 'Arabic',  `https://arabic.theattn.com${pathQs}`]
+].filter(([code]) => code !== (subdomainLang || 'en'));
+const editionLinks = editions.map(([, label, href]) => `<a href="${href}">${label}</a>`).join(' | ');
+
 const hdr = document.getElementById('site-header');
 if (hdr) hdr.innerHTML = `
   <div class="datebar"><div class="wrap">
   <span class="datebar-date">${new Date().toLocaleDateString('en-GB',
     {weekday:'long', day:'numeric', month:'long', year:'numeric'})}</span>
+  <span class="datebar-editions" aria-label="Language editions">${editionLinks}</span>
 </div></div>
   <header class="masthead"><div class="wrap">
     <a class="logo" href="/" aria-label="TheAttn home"><img src="/assets/logo.png" alt="TheAttn" height="34"></a>
@@ -439,14 +449,6 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
        ['TikTok',    'fa-brands fa-tiktok',      'https://www.tiktok.com/@the.attn'],
     ['RSS',       'fa-solid fa-rss',          '/news/feed.xml']
   ];
-  const pathQs = esc(location.pathname + location.search);
-  const editions = [
-    ['en', 'English', `https://theattn.com${pathQs}`],
-    ['ur', 'Urdu',    `https://urdu.theattn.com${pathQs}`],
-    ['hi', 'Hindi',   `https://hindi.theattn.com${pathQs}`],
-    ['ar', 'Arabic',  `https://arabic.theattn.com${pathQs}`]
-  ].filter(([code]) => code !== (subdomainLang || 'en'));
-  const editionLinks = editions.map(([, label, href]) => `<a href="${href}">${label}</a>`).join(' | ');
   const ftr = document.getElementById('site-footer');
   if (ftr) ftr.innerHTML = `
     <footer class="site-footer"><div class="wrap">
