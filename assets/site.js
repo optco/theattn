@@ -658,7 +658,13 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
   const front = document.getElementById('front');
   if (!front) return;
 
-  const meta = s => `<div class="meta">${s.breaking
+  const BREAKING_TTL = 24 * 3600 * 1000;
+  const isBreaking = s => {
+    if (!s.breaking) return false;
+    const ts = new Date(s.date).getTime();
+    return Number.isFinite(ts) && (Date.now() - ts) < BREAKING_TTL;
+  };
+  const meta = s => `<div class="meta">${isBreaking(s)
     ? '<span class="tag-breaking">Breaking</span>'
     : pills(s)}<time datetime="${esc(s.date)}">${ago(s.date)}</time></div>`;
   const img = s => s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy">` : '';
@@ -669,7 +675,7 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     <div>${meta(s)}<h3>${esc(s.title)}</h3></div>${img(s)}</a></article>`;
   const card = s => `<article class="card${s.image ? '' : ' no-img'}"><a href="${esc(s.url)}">${img(s)}
     <div class="text">${meta(s)}<h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p></div></a></article>`;
-  const match = (s, t) => t === 'breaking' ? s.breaking : topicsOf(s).some(x => x.toLowerCase() === t);
+  const match = (s, t) => t === 'breaking' ? isBreaking(s) : topicsOf(s).some(x => x.toLowerCase() === t);
 
   // Ranks recent stories by views. Checks only the newest `pool` stories (and optionally the last `days` days).
   // Caches individual story view counts and ranked results for 10 minutes per browser session,
@@ -767,7 +773,7 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
       front.innerHTML = '<p class="empty">No stories published yet. Check back soon.</p>';
       return;
     }
-    const brk = all.find(s => s.breaking);
+    const brk = all.find(isBreaking);
     const [first, ...rest] = all;
     const shown = new Set();
     const mark = list => list.forEach(s => shown.add(s.id));
