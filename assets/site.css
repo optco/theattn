@@ -4,6 +4,7 @@
   --red:#c8102e; --red-dark:#9d0c24; --bar:#111;
   --sans: "Space Grotesk","Helvetica Neue",Arial,sans-serif;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --urdu:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
   --wrap:1200px;
 }
 .site-footer p a{color:#fff;font-weight:600}
@@ -194,6 +195,13 @@ article.story.is-rtl .story-body blockquote{border-left:0;border-right:4px solid
 article.story.is-rtl .story-body ul,article.story.is-rtl .story-body ol{padding-left:0;padding-right:1.4em}
 article.story.is-rtl .story-body th,article.story.is-rtl .story-body td{text-align:right}
 html.site-rtl .lead h2,html.site-rtl .lead p,html.site-rtl .item h3,html.site-rtl .card h3,html.site-rtl .card p,html.site-rtl .breaking a>span:last-child{direction:rtl;text-align:right;line-height:1.55}
+/* Nastaleeq typography for Urdu translations (taller line-height prevents diagonal clipping) */
+article.story.is-urdu h1,article.story.is-urdu .dek,article.story.is-urdu .story-body,article.story.is-urdu .story-body h2{font-family:var(--urdu);letter-spacing:0}
+article.story.is-urdu h1{line-height:2.05}
+article.story.is-urdu .dek,article.story.is-urdu .story-body{line-height:2.35}
+article.story.is-urdu .story-body p{margin-bottom:1.35em}
+html.site-urdu .lead h2,html.site-urdu .lead p,html.site-urdu .item h3,html.site-urdu .card h3,html.site-urdu .card p,html.site-urdu .breaking a>span:last-child{font-family:var(--urdu);letter-spacing:0;line-height:2.15}
+html.site-urdu .lead h2{line-height:2.0}
 @media print{.share,.translate-wrap{display:none}}
 /* ---------- More stories (end of story page) ---------- */
 .more-stories{max-width:720px;margin:0 auto;padding-top:10px;border-top:4px solid var(--ink)}

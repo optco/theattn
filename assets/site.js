@@ -196,6 +196,28 @@ if (!document.querySelector('script[data-load]')) {
     }
     return el;
   };
+  const ensureUrduFont = () => {
+    if (document.getElementById('theattn-urdu-font')) return;
+    const link = document.createElement('link');
+    link.id = 'theattn-urdu-font';
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap';
+    document.head.appendChild(link);
+  };
+  const setLangClasses = (lang, scopeEl = null) => {
+    const isRtl = RTL_LANGS.has(lang);
+    const isUrdu = lang === 'ur';
+    if (isUrdu) ensureUrduFont();
+    if (scopeEl) {
+      scopeEl.classList.toggle('is-rtl', isRtl);
+      scopeEl.classList.toggle('is-urdu', isUrdu);
+    }
+    if (subdomainLang) {
+      document.documentElement.classList.toggle('site-rtl', isRtl);
+      document.documentElement.classList.toggle('site-urdu', isUrdu);
+    }
+  };
+
   let gtLoading = false;
   let gtReady = false;
   let pendingLang = null;
@@ -213,8 +235,7 @@ if (!document.querySelector('script[data-load]')) {
       combo.value = lang;
       combo.dispatchEvent(new Event('change', { bubbles: true }));
     }
-    if (scopeEl) scopeEl.classList.toggle('is-rtl', RTL_LANGS.has(lang));
-    if (subdomainLang) document.documentElement.classList.toggle('site-rtl', RTL_LANGS.has(lang));
+    setLangClasses(lang, scopeEl);
     appliedTranslation = lang !== 'en';
     return true;
   };
@@ -253,7 +274,7 @@ if (!document.querySelector('script[data-load]')) {
   const autoTranslateSubdomain = (force = false) => {
     if (!subdomainLang || readOverrideLang() === 'en') return;
     setGoogTransCookie(subdomainLang);
-    document.documentElement.classList.toggle('site-rtl', RTL_LANGS.has(subdomainLang));
+    setLangClasses(subdomainLang);
     loadGoogleTranslate(subdomainLang, null, force);
   };
 
@@ -536,15 +557,14 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
         if (lang === 'en') {
           if (subdomainLang) writeOverrideLang('en');
           setGoogTransCookie('en');
-          storyEl.classList.remove('is-rtl');
-          document.documentElement.classList.remove('site-rtl');
+          storyEl.classList.remove('is-rtl', 'is-urdu');
+          document.documentElement.classList.remove('site-rtl', 'site-urdu');
           if (appliedTranslation || readSavedLang() !== 'en') location.reload();
           return;
         }
         writeOverrideLang('');
         setGoogTransCookie(lang);
-        storyEl.classList.toggle('is-rtl', RTL_LANGS.has(lang));
-        if (subdomainLang) document.documentElement.classList.toggle('site-rtl', RTL_LANGS.has(lang));
+        setLangClasses(lang, storyEl);
         loadGoogleTranslate(lang, storyEl);
       });
 
@@ -555,8 +575,7 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
         tSelect.value = initialLang;
         appliedTranslation = true;
         setGoogTransCookie(initialLang);
-        storyEl.classList.toggle('is-rtl', RTL_LANGS.has(initialLang));
-        if (subdomainLang) document.documentElement.classList.toggle('site-rtl', RTL_LANGS.has(initialLang));
+        setLangClasses(initialLang, storyEl);
         loadGoogleTranslate(initialLang, storyEl);
       }
     }
