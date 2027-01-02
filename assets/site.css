@@ -227,3 +227,14 @@ html.site-rtl .lead h2,html.site-rtl .lead p,html.site-rtl .item h3,html.site-rt
 .ad-slot ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 @media print{.ad-slot{display:none}}
 
+/* ---------- First-visit cookie notice ---------- */
+.cookie-notice{position:fixed;left:16px;bottom:16px;z-index:90;max-width:460px;display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--bar);color:#e5e5e5;border:1px solid #333;border-top:3px solid var(--red);box-shadow:0 12px 28px rgba(0,0,0,.35);font:400 .8125rem/1.4 var(--sans)}
+.cookie-notice p{margin:0;flex:1;min-width:0}
+.cookie-notice a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.cookie-notice a:hover{color:#f8d7dc}
+.cookie-notice-btn{flex:0 0 auto;padding:7px 14px;border:0;background:var(--red);color:#fff;font:700 .8125rem/1 var(--sans);cursor:pointer}
+.cookie-notice-btn:hover{background:var(--red-dark)}
+@media (max-width:600px){
+  .cookie-notice{left:12px;right:12px;bottom:12px;max-width:none;gap:12px}
+}
+@media print{.cookie-notice{display:none}}

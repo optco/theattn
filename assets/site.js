@@ -155,7 +155,8 @@ if (!document.querySelector('script[data-load]')) {
       '.byline', 'article.story > .tags', 'article.story > .tag',
       'article.story figure', 'article.story figcaption',
       '.more-stories', '.ad-slot', '.translate-wrap',
-      '.particle-slot', '.tags', '.tag-breaking', '.block-title', '.more-btn', 'time'
+      '.particle-slot', '.tags', '.tag-breaking', '.block-title', '.more-btn', 'time',
+      '.cookie-notice'
     ].forEach(sel => document.querySelectorAll(sel).forEach(markNoTranslate));
   };
   const setGoogTransCookie = lang => {
@@ -897,5 +898,23 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
       s.src = 'https://particle.news/feed/embed/07xjw/v1/count=1/widget.js';
       feed.prepend(s);                 // script sits before the link, as in the original embed
     }
+  })();
+
+  /* ----- First-visit cookie notice ----- */
+  (() => {
+    const KEY = 'theattn-cookie-notice';
+    try { if (localStorage.getItem(KEY) === '1') return; } catch {}
+    const box = document.createElement('div');
+    box.className = 'cookie-notice notranslate';
+    box.setAttribute('translate', 'no');
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookie notice');
+    box.innerHTML = `<p>This site uses cookies for language preferences, translation, and ads. <a href="/disclaimer.html">Learn more</a></p>
+      <button type="button" class="cookie-notice-btn">Got it</button>`;
+    box.querySelector('.cookie-notice-btn').addEventListener('click', () => {
+      try { localStorage.setItem(KEY, '1'); } catch {}
+      box.remove();
+    });
+    document.body.appendChild(box);
   })();
 })();
