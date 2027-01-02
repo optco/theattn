@@ -22,7 +22,7 @@
 - Social sharing controls
 - Related-story recommendations
 - Page and story visit counters
-- Google AdSense and Particle News integrations
+- Google AdSense integration
 - No framework or build dependency required
 
 ## Technology

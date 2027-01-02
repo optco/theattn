@@ -155,7 +155,7 @@ if (!document.querySelector('script[data-load]')) {
       '.byline', 'article.story > .tags', 'article.story > .tag',
       'article.story figure', 'article.story figcaption',
       '.more-stories', '.ad-slot', '.translate-wrap',
-      '.particle-slot', '.tags', '.tag-breaking', '.block-title', '.more-btn', 'time',
+      '.tags', '.tag-breaking', '.block-title', '.more-btn', 'time',
       '.cookie-notice'
     ].forEach(sel => document.querySelectorAll(sel).forEach(markNoTranslate));
   };
@@ -190,8 +190,8 @@ if (!document.querySelector('script[data-load]')) {
     if (!el) {
       el = document.createElement('div');
       el.id = 'google_translate_element';
-      markNoTranslate(el);
-      el.hidden = true;
+      el.className = 'notranslate gt-holder';
+      el.setAttribute('translate', 'no');
       document.body.appendChild(el);
     }
     return el;
@@ -201,27 +201,33 @@ if (!document.querySelector('script[data-load]')) {
   let pendingLang = null;
   let appliedTranslation = false;
 
-  const applyComboLang = (lang, scopeEl) => {
+  const applyComboLang = (lang, scopeEl, force = false) => {
     const combo = document.querySelector('#google_translate_element select.goog-te-combo');
     if (!combo) return false;
+    // Wait until Google Translate finishes populating language <option> elements
+    if (lang !== 'en' && !combo.querySelector(`option[value="${lang}"]`)) return false;
     protectChrome();
-    combo.value = lang;
-    combo.dispatchEvent(new Event('change'));
+    if (force && combo.value === lang && lang !== 'en') {
+      combo.dispatchEvent(new Event('change', { bubbles: true }));
+    } else {
+      combo.value = lang;
+      combo.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     if (scopeEl) scopeEl.classList.toggle('is-rtl', RTL_LANGS.has(lang));
     if (subdomainLang) document.documentElement.classList.toggle('site-rtl', RTL_LANGS.has(lang));
     appliedTranslation = lang !== 'en';
     return true;
   };
-  const waitAndApply = (lang, scopeEl, tries = 0) => {
-    if (applyComboLang(lang, scopeEl)) return;
-    if (tries < 40) setTimeout(() => waitAndApply(lang, scopeEl, tries + 1), 150);
+  const waitAndApply = (lang, scopeEl, tries = 0, force = false) => {
+    if (applyComboLang(lang, scopeEl, force)) return;
+    if (tries < 60) setTimeout(() => waitAndApply(lang, scopeEl, tries + 1, force), 200);
   };
-  const loadGoogleTranslate = (lang, scopeEl = null) => {
+  const loadGoogleTranslate = (lang, scopeEl = null, force = false) => {
     ensureGtHolder();
     protectChrome();
     pendingLang = { lang, scopeEl };
     if (gtReady) {
-      waitAndApply(lang, scopeEl);
+      waitAndApply(lang, scopeEl, 0, force);
       return;
     }
     if (gtLoading) return;
@@ -244,11 +250,11 @@ if (!document.querySelector('script[data-load]')) {
     gs.async = true;
     document.head.appendChild(gs);
   };
-  const autoTranslateSubdomain = () => {
+  const autoTranslateSubdomain = (force = false) => {
     if (!subdomainLang || readOverrideLang() === 'en') return;
     setGoogTransCookie(subdomainLang);
     document.documentElement.classList.toggle('site-rtl', RTL_LANGS.has(subdomainLang));
-    loadGoogleTranslate(subdomainLang);
+    loadGoogleTranslate(subdomainLang, null, force);
   };
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g,
@@ -412,17 +418,26 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
        ['TikTok',    'fa-brands fa-tiktok',      'https://www.tiktok.com/@the.attn'],
     ['RSS',       'fa-solid fa-rss',          '/news/feed.xml']
   ];
+  const pathQs = esc(location.pathname + location.search);
+  const editions = [
+    ['en', 'English', `https://theattn.com${pathQs}`],
+    ['ur', 'Urdu',    `https://urdu.theattn.com${pathQs}`],
+    ['hi', 'Hindi',   `https://hindi.theattn.com${pathQs}`],
+    ['ar', 'Arabic',  `https://arabic.theattn.com${pathQs}`]
+  ].filter(([code]) => code !== (subdomainLang || 'en'));
+  const editionLinks = editions.map(([, label, href]) => `<a href="${href}">${label}</a>`).join(' | ');
   const ftr = document.getElementById('site-footer');
   if (ftr) ftr.innerHTML = `
     <footer class="site-footer"><div class="wrap">
       <nav aria-label="Footer">${TOPICS.map(t => `<a href="/topic.html?t=${t.toLowerCase()}">${t}</a>`).join('')}</nav>
       <div class="social" aria-label="Follow TheAttn">${SOCIALS.map(([n, icon, h]) =>
         `<a href="${h}" target="_blank" rel="noopener" aria-label="TheAttn on ${n}" title="${n}"><i class="${icon}"></i></a>`).join('')}</div>
-      <p>&copy; ${new Date().getFullYear()} theattn: All rights reserved. &middot; <a href="/disclaimer.html">Disclaimer</a></p>
+      <p class="footer-editions">&copy; ${new Date().getFullYear()} theattn: ${editionLinks}</p>
+      <p class="footer-legal">All rights reserved. &middot; <a href="/disclaimer.html">Disclaimer</a></p>
     </div></footer>`;
   /* ----- Site-wide visit counter (footer) ----- */
   (async () => {
-    const p = document.querySelector('.site-footer p');
+    const p = document.querySelector('.site-footer .footer-legal');
     if (!p || location.hostname === 'localhost') return;
     const API = 'https://views.theattn.com';
     let seen = false;
@@ -806,7 +821,7 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
           pushAd(tAd);
         }
         front.querySelector('.more-btn')?.addEventListener('click', () => { n += 12; draw(); });
-        autoTranslateSubdomain();
+        autoTranslateSubdomain(true);
       };
       draw();
       return;
@@ -851,7 +866,7 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
     });
    
     front.innerHTML = html;
-    autoTranslateSubdomain();
+    autoTranslateSubdomain(true);
 
     // Optional manual AdSense display units on homepage (active once slot IDs are set in ADS_CONFIG)
     const topGrid = front.querySelector('.top-grid');
@@ -877,27 +892,10 @@ hdr?.querySelector('.topics a.is-active')?.scrollIntoView({inline:'center', bloc
       if (!blk || !list.length) return;
       blk.querySelector('.grid').innerHTML = list.map(card).join('');
       blk.hidden = false;
-      autoTranslateSubdomain();
+      autoTranslateSubdomain(true);
     });
     if ('requestIdleCallback' in window) requestIdleCallback(loadPopular, { timeout: 1500 });
     else setTimeout(loadPopular, 250);
-
-    /* Particle News widget in the top-right column */
-   const side = front.querySelector('.top-grid .side');
-    if (side) {
-      const slot = document.createElement('div');
-      slot.className = 'particle-slot';
-      const feed = document.createElement('particle-news-feed');
-      const a = document.createElement('a');
-      a.href = 'https://particle.news/feed/07xjw';
-      a.textContent = 'Learn all about Front Page Highlights at Particle News';
-      feed.append(a);
-      slot.append(feed);
-      side.append(slot);               // attach first, then load the script
-      const s = document.createElement('script');
-      s.src = 'https://particle.news/feed/embed/07xjw/v1/count=1/widget.js';
-      feed.prepend(s);                 // script sits before the link, as in the original embed
-    }
   })();
 
   /* ----- First-visit cookie notice ----- */
