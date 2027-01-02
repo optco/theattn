@@ -193,6 +193,7 @@ article.story.is-rtl h1,article.story.is-rtl .dek,article.story.is-rtl .story-bo
 article.story.is-rtl .story-body blockquote{border-left:0;border-right:4px solid var(--red);padding-left:0;padding-right:20px}
 article.story.is-rtl .story-body ul,article.story.is-rtl .story-body ol{padding-left:0;padding-right:1.4em}
 article.story.is-rtl .story-body th,article.story.is-rtl .story-body td{text-align:right}
+html.site-rtl .lead h2,html.site-rtl .lead p,html.site-rtl .item h3,html.site-rtl .card h3,html.site-rtl .card p,html.site-rtl .breaking a>span:last-child{direction:rtl;text-align:right;line-height:1.55}
 @media print{.share,.translate-wrap{display:none}}
 /* ---------- More stories (end of story page) ---------- */
 .more-stories{max-width:720px;margin:0 auto;padding-top:10px;border-top:4px solid var(--ink)}
