@@ -130,15 +130,21 @@ if (!document.querySelector('script[data-load]')) {
   const params = new URLSearchParams(location.search);
   const activeTopic = (params.get('t') || '').toLowerCase();
 
-  // Subdomain auto-translation (e.g. urdu.theattn.com, hindi.theattn.com, arabic.theattn.com)
+  // Subdomain auto-translation (e.g. urdu.theattn.com, hindi.theattn.com, arabic.theattn.com, chinese.theattn.com)
   const TRANSLATE_LANGS = [
     ['en', 'English'],
-    ['ur', 'اردو (Urdu)'],
-    ['hi', 'हिन्दी (Hindi)'],
-    ['ar', 'العربية (Arabic)']
+    ['ur', 'اردو'],
+    ['hi', 'हिन्दी'],
+    ['ar', 'العربية'],
+    ['zh-CN', '中文']
   ];
   const RTL_LANGS = new Set(['ur', 'ar']);
-  const SUBDOMAIN_LANGS = { urdu: 'ur', ur: 'ur', hindi: 'hi', hi: 'hi', arabic: 'ar', ar: 'ar' };
+  const SUBDOMAIN_LANGS = {
+    urdu: 'ur', ur: 'ur',
+    hindi: 'hi', hi: 'hi',
+    arabic: 'ar', ar: 'ar',
+    chinese: 'zh-CN', zh: 'zh-CN', cn: 'zh-CN'
+  };
   const hostPrefix = location.hostname.toLowerCase().split('.')[0];
   const subdomainLang = SUBDOMAIN_LANGS[hostPrefix] || null;
   const OVERRIDE_KEY = 'theattn-lang-override';
@@ -173,8 +179,10 @@ if (!document.querySelector('script[data-load]')) {
     }
   };
   const readSavedLang = () => {
-    const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]+\/([a-z]{2})/i);
-    return m && TRANSLATE_LANGS.some(([c]) => c === m[1]) ? m[1] : 'en';
+    const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]+\/([a-z]{2}(?:-[a-z]{2})?)/i);
+    if (!m) return 'en';
+    const found = TRANSLATE_LANGS.find(([c]) => c.toLowerCase() === m[1].toLowerCase());
+    return found ? found[0] : 'en';
   };
   const readOverrideLang = () => {
     try { return sessionStorage.getItem(OVERRIDE_KEY) || ''; } catch { return ''; }
@@ -258,7 +266,7 @@ if (!document.querySelector('script[data-load]')) {
       try {
         new window.google.translate.TranslateElement({
           pageLanguage: 'en',
-          includedLanguages: 'ur,hi,ar',
+          includedLanguages: 'ur,hi,ar,zh-CN',
           autoDisplay: false
         }, 'google_translate_element');
       } catch {}
@@ -314,10 +322,11 @@ const moreClasses = [
 
 const pathQs = esc(location.pathname + location.search);
 const editions = [
-  ['en', 'English', `https://theattn.com${pathQs}`],
-  ['ur', 'Urdu',    `https://urdu.theattn.com${pathQs}`],
-  ['hi', 'Hindi',   `https://hindi.theattn.com${pathQs}`],
-  ['ar', 'Arabic',  `https://arabic.theattn.com${pathQs}`]
+  ['en',    'English', `https://theattn.com${pathQs}`],
+  ['ur',    'اردو',    `https://urdu.theattn.com${pathQs}`],
+  ['hi',    'हिन्दी',   `https://hindi.theattn.com${pathQs}`],
+  ['ar',    'العربية', `https://arabic.theattn.com${pathQs}`],
+  ['zh-CN', '中文',    `https://chinese.theattn.com${pathQs}`]
 ].filter(([code]) => code !== (subdomainLang || 'en'));
 const editionLinks = editions.map(([, label, href]) => `<a href="${href}">${label}</a>`).join(' | ');
 
